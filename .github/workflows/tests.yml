@@ -1,0 +1,26 @@
+# Runs the unit tests and the browser checks (e2e) on every push to main and every pull request.
+# Free for public repositories. The full journeys (three laptop browsers and two phones) stay a local run.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Install Chromium, trying twice since the package mirror sometimes fails once
+        run: npx playwright install --with-deps chromium || (sleep 20 && npx playwright install --with-deps chromium)
+      - name: Install ffprobe (checks the video's music and thumbnail)
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: npm test
+      - run: npm run e2e

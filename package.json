@@ -1,0 +1,26 @@
+{
+  "name": "bakaitiwrapped",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Your group chat, wrapped. Turns a WhatsApp export into story cards, entirely in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node dev/tools/serve.mjs",
+    "test": "node --test dev/tests/*.test.mjs",
+    "e2e": "node dev/tests/e2e.mjs",
+    "assets": "node dev/tools/render-assets.mjs",
+    "configure": "node dev/tools/configure.mjs",
+    "release": "node dev/tools/release.mjs",
+    "deploy": "npm test && npm run release && npx wrangler pages deploy public --project-name bakaitiwrapped --branch main",
+    "carousels": "node dev/tools/render-carousels.mjs",
+    "reels": "node dev/tools/render-reels.mjs",
+    "journeys": "node dev/tests/journeys.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

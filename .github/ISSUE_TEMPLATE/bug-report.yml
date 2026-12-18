@@ -1,0 +1,125 @@
+name: Something went wrong
+description: A bug, a crash, a card that looks broken, or a video that won't save.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to tell us. A few quick answers here save a lot of back-and-forth.
+
+        **Please keep your chat private.** Never attach your WhatsApp export file, and blur or crop people's names and messages in any screenshot. We can almost always find the bug without the chat itself.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: Tell us in your own words. What did you expect, and what happened instead?
+      placeholder: "I dropped in my chat file and it stayed on the loading screen for ages."
+    validations:
+      required: true
+
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen?
+      options:
+        - Pick one
+        - Opening or reading the chat file
+        - Story cards
+        - Your own card or the player cards
+        - Movie poster, receipt, report card or nutrition label
+        - Making the video
+        - Saving or sharing (images or video)
+        - Somewhere else
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, step by step?
+      description: Optional, but it helps us make it happen again.
+      placeholder: |
+        1. Exported the chat from WhatsApp (Without media)
+        2. Opened BakaitiWrapped and chose the file
+        3. Tapped "Make the video"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: What were you using?
+      options:
+        - Pick one
+        - iPhone
+        - Android phone
+        - iPad or tablet
+        - Laptop or desktop
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Which browser?
+      description: If you opened the link from inside Instagram, Facebook or another app, pick that one.
+      options:
+        - Pick one
+        - Safari
+        - Chrome
+        - Samsung Internet
+        - Firefox
+        - Edge
+        - Inside Instagram or Facebook
+        - Inside another app
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: export
+    attributes:
+      label: Where was the chat exported from?
+      options:
+        - Pick one
+        - WhatsApp on iPhone
+        - WhatsApp on Android
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: chat
+    attributes:
+      label: Roughly how big is the chat, and what language?
+      description: Optional. No names, just a rough idea.
+      placeholder: "About 12 people, 2 years of messages, mostly Hinglish"
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or a screen recording
+      description: Drag images or a short video here. Blur names and messages first.
+    validations:
+      required: false
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Any error message?
+      description: Optional. If you saw an error on screen, paste the exact words.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I did not attach my chat export, and any screenshot has names and messages hidden.
+          required: true

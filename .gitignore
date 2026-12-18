@@ -1,0 +1,12 @@
+*.log
+.DS_Store
+.env
+.wrangler/
+bakaitiwrapped-*.zip
+bakaitiwrapped.zip
+instagram-posts.zip
+dev/marketing/
+node_modules/
+private/
+dev/tests/out/
+private-backup-*.zip

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Found a bug or have feedback?
+    url: https://github.com/codewithevilxd/BakaitiWrapped/issues/new/choose
+    about: Open an issue on GitHub with your device and browser details (never attach your chat file).
+  - name: Is my chat uploaded anywhere?
+    url: https://bakaitiwrapped.lol/privacy.html
+    about: No. Everything runs on your own device. The privacy page explains how.

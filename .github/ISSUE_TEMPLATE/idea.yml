@@ -1,0 +1,40 @@
+name: Idea or award feedback
+description: A new award, a joke that missed, or something you wish it did.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are very welcome, especially new awards and jokes that would suit your group.
+        Please don't paste real messages or names from your chat.
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it about?
+      options:
+        - Pick one
+        - A new award or card idea
+        - A joke or award that felt wrong or unfair
+        - A new feature
+        - Support for another app (Telegram, iMessage and so on)
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tell us more
+      placeholder: "An award for the person who always replies 'ok' to long messages."
+    validations:
+      required: true
+
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it make it better?
+      description: Optional. Who would enjoy it, or what was annoying before?
+    validations:
+      required: false

@@ -1,0 +1,84 @@
+# BakaitiWrapped
+
+> Turn a WhatsApp group chat export into award cards, player cards, a poster
+> and a video. It all runs in the visitor's browser, and nothing is uploaded.
+
+BakaitiWrapped is a free static website at https://bakaitiwrapped.lol. A person exports
+a group chat from WhatsApp, drops the file in, and gets a set of shareable cards
+about their group, plus a vertical MP4 for Reels, Shorts and Status.
+
+Source code (open source, MIT licence): https://github.com/codewithevilxd/BakaitiWrapped
+
+Built by codewithevilxd (https://github.com/codewithevilxd).
+
+## Privacy
+
+- There is no account and no AI model, and no chat data ever reaches a server.
+- The only thing the site stores is anonymous daily totals: visits, chats opened,
+  card sets saved or shared, and videos made and saved, by country, kind of phone
+  (android, iphone, laptop, other) and browser (chrome, safari, samsung, firefox,
+  instagram, facebook, other). The page sends one word per event plus those two
+  labels, worked out on the device, with no names, message text, IP address,
+  browser string, ID or cookie.
+  Nothing done with the sample chat is counted.
+- The chat file is parsed in the browser. It is never uploaded, and no part of it
+  is sent anywhere.
+- The Content-Security-Policy is `connect-src 'self'`, so the browser blocks
+  the page from opening a connection to any other address.
+- The whole site works offline after the first visit.
+
+## What it produces
+
+- Story cards for the group: The Heartbeat (sends the most), The Legend (rare
+  appearances), peak hour, reply speed, word of the year, biggest day, "most
+  likely to", and a group verdict.
+- A trading-style player card for every member, with six stats, a rating, a
+  rarity, a special move and a superpower.
+- The year as a movie poster, a school report card, a shop receipt or a
+  nutrition label.
+- A 720x1280 H.264 MP4 with music generated in the browser, encoded on the
+  device with WebCodecs (MediaRecorder where WebCodecs is missing). The music
+  comes in four styles (party beat, dhol, arcade, comedy), picked to suit the chat.
+
+## Tone
+
+Every award is written so the person named feels good reading it aloud in their
+family group: tease the habit, crown the person. Report card grades stop at C.
+Groups are matched by region, never by religion. A unit test fails the build if
+any card shows a word that puts someone down.
+
+## How to export a WhatsApp chat
+
+On iPhone: open the group, tap its name, scroll down, tap Export chat, choose
+Without media, then Save to Files.
+On Android: first install BakaitiWrapped once (Chrome, three dots, Install and
+create shortcut, then Install, and Install again on the next screen; not Create
+shortcut; some phones say Add to Home screen). Then open the group, tap the three
+dots, tap More, tap Export chat, then Without media, and tap BakaitiWrapped in the
+share menu: the chat opens straight away. If BakaitiWrapped is not in the share
+menu, install it first, then export again.
+On a laptop (Windows and Mac), in recent versions of the WhatsApp app: on Windows
+(and WhatsApp Web), open the group, click the three dots, Export chat, All messages.
+On a Mac, click the group's name, then Export chat. Older versions don't have it,
+so export on the phone.
+
+## Technical notes
+
+- Static site, no build step. HTML, CSS and vanilla JavaScript modules.
+- A "with media" export can be several gigabytes. The zip's central directory is
+  read from the end of the file and only the chat text is extracted, so the whole
+  archive is never loaded into memory.
+- Cards are plain HTML at 360x640, rendered to 1080x1920 PNGs with html2canvas.
+- The parser handles both iPhone and Android export formats, 12- and 24-hour
+  clocks, several date orders, multi-line messages, media placeholders, and
+  deleted and edited messages.
+- On Android the site registers as a share target, so WhatsApp's Export chat can
+  hand the file straight to it.
+
+## Pages
+
+- The site: https://bakaitiwrapped.lol/
+- Privacy policy: https://bakaitiwrapped.lol/privacy.html
+- Terms: https://bakaitiwrapped.lol/terms.html
+
+BakaitiWrapped is not affiliated with WhatsApp or Meta.

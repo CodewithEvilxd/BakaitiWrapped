@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BakaitiWrapped — Turn WhatsApp group chats into viral awards, cards &amp; reels</title>
+<meta name="description" content="Drop your WhatsApp group chat export and instantly generate roast-ready story cards, FIFA-style player cards, movie posters, receipts &amp; Reels videos — 100% private in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="author" content="codewithevilxd">
+<meta name="theme-color" content="#ffd84d">
+<link rel="canonical" href="https://bakaitiwrapped.lol/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BakaitiWrapped">
+<meta property="og:title" content="BakaitiWrapped — Your WhatsApp group's 2026 awards">
+<meta property="og:description" content="Crown the nonstop chatter, the 3 AM philosopher, and the rare legend. Generate story cards, player cards, movie posters &amp; MP4 Reels locally on your phone.">
+<meta property="og:url" content="https://bakaitiwrapped.lol/">
+<meta property="og:image" content="https://bakaitiwrapped.lol/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bakaitiwrapped.lol/img/og.png">
+<link rel="preload" href="fonts/figtree-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<!-- jsonld:start -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://bakaitiwrapped.lol/#codewithevilxd","name":"codewithevilxd","image":"https://bakaitiwrapped.lol/img/codewithevilxd.webp","url":"https://github.com/codewithevilxd","jobTitle":"Creator","sameAs":["https://github.com/codewithevilxd"]},{"@type":"WebApplication","@id":"https://bakaitiwrapped.lol/#app","name":"BakaitiWrapped","url":"https://bakaitiwrapped.lol/","sameAs":["https://github.com/codewithevilxd/BakaitiWrapped"],"applicationCategory":"EntertainmentApplication","operatingSystem":"Any","browserRequirements":"Requires a modern browser. Zero sign-ups, zero uploads.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@id":"https://bakaitiwrapped.lol/#codewithevilxd"},"creator":{"@id":"https://bakaitiwrapped.lol/#codewithevilxd"},"publisher":{"@id":"https://bakaitiwrapped.lol/#codewithevilxd"},"description":"Turn any WhatsApp group chat export into viral awards cards, trading cards, movie posters, and vertical MP4 reels completely offline in your browser.","featureList":["13+ Story cards: The Heartbeat, The Legend, peak hour, reply speed and more","FIFA-style trading player cards for every member with custom ratings","Movie poster, school report card, store receipt, and nutrition label editions","Vertical 720x1280 H.264 MP4 Reels with procedural Web Audio music","100% browser-only processing with offline PWA support"],"privacyPolicy":"https://bakaitiwrapped.lol/privacy.html"},{"@type":"HowTo","name":"How to export a WhatsApp group chat on iPhone","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"text":"Open your WhatsApp group and tap the group title at the top."},{"@type":"HowToStep","position":2,"text":"Scroll down and choose Export chat."},{"@type":"HowToStep","position":3,"text":"Pick Without media (faster and includes up to 40,000 messages)."},{"@type":"HowToStep","position":4,"text":"Tap Save to Files, then load that file into BakaitiWrapped."}]},{"@type":"HowTo","name":"How to export a WhatsApp group chat on Android","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"text":"Install BakaitiWrapped once: in Chrome, tap ⋮ at top right, then Install and create shortcut, then Install again (not Create shortcut)."},{"@type":"HowToStep","position":2,"text":"Open your WhatsApp group, tap ⋮ at top right, then More."},{"@type":"HowToStep","position":3,"text":"Tap Export chat, then Without media."},{"@type":"HowToStep","position":4,"text":"Pick BakaitiWrapped in the share sheet to launch straight into your cards."}]},{"@type":"HowTo","name":"How to export a WhatsApp group chat on a laptop (Windows and Mac)","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"text":"Open the group inside WhatsApp Desktop or WhatsApp Web."},{"@type":"HowToStep","position":2,"text":"On Windows click ⋮ then Export chat. On Mac click the group name then Export chat."},{"@type":"HowToStep","position":3,"text":"Save the ZIP archive (All messages / Without media) and drop it below."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my WhatsApp chat ever leave my phone?","acceptedAnswer":{"@type":"Answer","text":"Never. Everything runs locally inside your browser tab—no servers, no AI cloud, and no uploads. Our Content-Security-Policy blocks any outbound connection to external domains."}},{"@type":"Question","name":"Does it work with Hinglish, Hindi, or regional chats?","acceptedAnswer":{"@type":"Answer","text":"Yes. Exports from any language and phone locale (including Hinglish, Hindi, Tamil, Spanish, Arabic, and Portuguese) parse smoothly, with automatic Hinglish banter for Hinglish groups."}},{"@type":"Question","name":"What about Telegram, Instagram, or iMessage?","acceptedAnswer":{"@type":"Answer","text":"WhatsApp is currently supported because it natively lets anyone export full chat logs cleanly from mobile or desktop."}},{"@type":"Question","name":"Should I pick With media or Without media?","acceptedAnswer":{"@type":"Answer","text":"Pick Without media. It exports faster and packs up to 40,000 messages (versus 10,000 with media). If you already have a giant With media ZIP, BakaitiWrapped still slices out just the text without loading photos into RAM."}},{"@type":"Question","name":"Can I do this on a Windows laptop or Mac?","acceptedAnswer":{"@type":"Answer","text":"Yes! Recent WhatsApp Desktop and Web versions support Export chat directly. Otherwise export on your phone and send the ZIP to yourself via Message yourself or AirDrop."}},{"@type":"Question","name":"Will other group members get notified when I export?","acceptedAnswer":{"@type":"Answer","text":"No. WhatsApp never alerts anyone when you export a chat. They only find out when you drop the award cards back into the group."}},{"@type":"Question","name":"Is BakaitiWrapped completely free?","acceptedAnswer":{"@type":"Answer","text":"100% free, zero watermarks you have to pay to remove, zero login, and zero ads."}},{"@type":"Question","name":"Can I share my cards on Instagram Stories or Reels?","acceptedAnswer":{"@type":"Answer","text":"Yes! Switch on Hide names in Step 3 if you want initials masked before posting publicly, and export either PNG cards or a vertical MP4 Reel with built-in beat."}},{"@type":"Question","name":"Why are older messages missing from my stats?","acceptedAnswer":{"@type":"Answer","text":"BakaitiWrapped analyses whatever is inside your export file. WhatsApp caps exports at the latest 40,000 messages, or fewer if you joined the group recently."}},{"@type":"Question","name":"Which devices and browsers work best?","acceptedAnswer":{"@type":"Answer","text":"Chrome on Android, Safari on iPhone, and any modern desktop browser (Chrome, Edge, Firefox, Safari). Once loaded, it works offline too."}},{"@type":"Question","name":"Found a bug or want a new award card?","acceptedAnswer":{"@type":"Answer","text":"Open an issue on GitHub with your phone and browser details. Never attach your real chat file or unblurred screenshots."}},{"@type":"Question","name":"Who made BakaitiWrapped?","acceptedAnswer":{"@type":"Answer","text":"Built and maintained by codewithevilxd as an open-source project on GitHub. You can read every line of the code."}}]}]}</script>
+<!-- jsonld:end -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 64 64">
+      <rect x="6" y="10" width="48" height="46" rx="12" fill="#16130d"/>
+      <rect x="3" y="7" width="48" height="46" rx="12" fill="#ffd84d" stroke="#16130d" stroke-width="3.5"/>
+      <path d="M16 20h22v10c0 6.5-5 11.5-11 11.5S16 36.5 16 30Z" fill="#16130d"/>
+      <path d="M16 23h-4.5c0 5.5 2.2 8.5 5.5 9M38 23h4.5c0 5.5-2.2 8.5-5.5 9" fill="none" stroke="#16130d" stroke-width="3" stroke-linecap="round"/>
+      <rect x="24.5" y="40" width="5" height="5" fill="#16130d"/>
+      <rect x="19" y="44.5" width="16" height="4" rx="2" fill="#16130d"/>
+      <circle cx="23.5" cy="28" r="2.1" fill="#ffd84d"/>
+      <circle cx="30.5" cy="28" r="2.1" fill="#ffd84d"/>
+      <path d="M23.5 33q3.5 3.2 7 0" fill="none" stroke="#ffd84d" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M49 3l2.6 6.2 6.6.6-5 4.3 1.5 6.4L49 17l-5.7 3.5 1.5-6.4-5-4.3 6.6-.6Z" fill="#ff4a1c" stroke="#16130d" stroke-width="2.6" stroke-linejoin="round"/>
+    </symbol>
+  </defs>
+</svg>
+<a class="skip" href="#make">Skip to studio</a>
+
+<div class="topbar" id="top">
+  <p><span class="tb-pill">NEW <span class="yr">2026</span> EDITION</span> Crown your group’s 3 AM legend, meme dealer &amp; nonstop chatter in 30 seconds. <a href="#make">Wrap my chat →</a></p>
+</div>
+
+<header class="nav notch-nav">
+  <div class="nb-wing" aria-hidden="true"></div>
+
+  <div class="nb-shell">
+    <div class="nb-corner" aria-hidden="true">
+      <svg viewBox="0 0 50 58" preserveAspectRatio="none">
+        <path class="nb-fill" d="M0 0 H50 V58 C25 58 25 36 0 36 Z"/>
+        <path class="nb-stroke" d="M0 34.75 C25 34.75 25 56.75 50 56.75"/>
+        <path class="nb-stroke-accent" d="M0 30 C23 30 25 52 50 52"/>
+      </svg>
+    </div>
+
+    <div class="nb-core">
+      <i class="nb-progress" id="nb-progress" aria-hidden="true"></i>
+      <div class="nb-bar">
+        <nav class="nb-links nb-left" aria-label="Main">
+          <a href="#formats"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span>Formats</span></a>
+          <a href="#sticker-pack"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg><span>Stickers</span><em class="nb-count">50</em></a>
+          <a href="#how"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span>How it works</span></a>
+        </nav>
+
+        <button type="button" class="nb-burger" id="nb-burger" aria-expanded="false" aria-controls="nb-drawer" aria-label="Toggle menu">
+          <svg class="i-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="i-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+
+        <a class="brand nb-brand" href="#top" aria-label="BakaitiWrapped home"><span class="brand-box"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg></span><span>BakaitiWrapped</span></a>
+
+        <div class="nb-right-wrap">
+          <nav class="nb-links nb-right" aria-label="Sections">
+            <a href="#privacy"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Privacy</span></a>
+            <a href="#faq"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.8-2.5 2-2.5 3.5M12 16.5h.01"/></svg><span>FAQ</span></a>
+          </nav>
+          <div class="nb-actions">
+            <button type="button" class="nb-theme" id="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false" title="Switch paper theme">
+              <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+              <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            </button>
+            <a class="btn sm lemon-solid nav-cta" href="#make"><span>Start wrapping</span><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></a>
+          </div>
+        </div>
+
+        <div class="nb-mob-actions">
+          <button type="button" class="nb-theme" id="theme-toggle-m" aria-label="Toggle dark mode" aria-pressed="false">
+            <svg class="i-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nb-corner" aria-hidden="true">
+      <svg viewBox="0 0 50 58" preserveAspectRatio="none">
+        <path class="nb-fill" d="M0 0 H50 V36 C25 36 25 58 0 58 Z"/>
+        <path class="nb-stroke" d="M0 56.75 C25 56.75 25 34.75 50 34.75"/>
+        <path class="nb-stroke-accent" d="M0 52 C25 52 27 30 50 30"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="nb-wing" aria-hidden="true"></div>
+</header>
+
+<div class="nb-drawer" id="nb-drawer" hidden>
+  <nav aria-label="Mobile menu">
+    <a href="#formats">Formats (9 viral decks)</a>
+    <a href="#sticker-pack">Crayon Stickers <span class="nb-count">50</span></a>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy guarantee</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn lg block lemon-solid" href="#make"><span>Start wrapping</span><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></a>
+</div>
+
+<main id="main">
+<section class="first-screen" aria-label="Introduction">
+<div class="hero">
+  <div class="hero-copy">
+    <button type="button" class="stk stk-copy-star" data-sticker="sparkles-burst" data-note="Pure bakaiti!" data-rot="-10"></button>
+    <div class="hero-eyebrow"><span class="live-dot"></span><span>100% BROWSER-SIDE · ZERO UPLOADS · BUILT FOR WHATSAPP</span></div>
+    <h1>Every chat has <mark class="hl">pure bakaiti.</mark><br>Now hand out the <span class="yr">2026</span> trophies.</h1>
+    <p class="lede">Expose who talks non-stop, who ghosts for three months and steals the room with one text, and who lives in the 3 AM shift. Drop your WhatsApp export to generate story cards, FIFA-style player cards, movie posters, receipts &amp; beat-synced Reels.</p>
+    <div class="row hero-actions">
+      <a class="btn lg lemon-solid" href="#make" id="hero-cta"><span>Wrap your group</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></a>
+      <button class="btn lg alt" type="button" id="hero-sample"><span>Preview live deck</span></button>
+    </div>
+    <div class="promise has-tape">
+      <span class="washi tr" aria-hidden="true"></span>
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="3" fill="#ff4a1c"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="#ff4a1c" stroke-width="2.6"/><circle cx="12" cy="15.5" r="1.8" fill="#fffdf5"/></svg>
+      <p><b>Your chat never leaves your device.</b> Zero servers, zero AI clouds, zero logins. Everything is crunched offline inside this browser tab — try turning on Airplane Mode.</p>
+    </div>
+    <ul class="chips" aria-label="Highlights">
+      <li><span>9 Export Formats</span></li><li><span>4 Procedural Beats</span></li><li><span>Auto Hinglish Mode</span></li><li><span>Offline PWA</span></li>
+    </ul>
+    <button type="button" class="roast-pill" id="roast-cycle" aria-label="Cycle sample chat award preview">
+      <span class="rp-tag">LIVE TEASER</span>
+      <span class="stk-ico" id="roast-ico" data-sticker="mirchi-flame" aria-hidden="true"></span>
+      <span class="rp-text" id="roast-text">“Reply Rocket: texts back in 11 seconds flat”</span>
+      <span class="rp-next">Next ↻</span>
+    </button>
+  </div>
+
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-orb"></div>
+    <div class="stk stk-float stk-hero-tl" data-sticker="chai-kulhad" data-note="Cutting chai" data-rot="-11"></div>
+    <div class="stk stk-float stk-hero-bl" data-sticker="chat-lol" data-note="40k+ texts" data-rot="-8"></div>
+    <div class="stk stk-float stk-hero-tr" data-sticker="dhol-drum" data-note="Dhol drops" data-rot="9"></div>
+    <div class="stk stk-float" style="right:-6px;top:64px;--w:46px" data-sticker="smug-cat" data-note="Seen-ignored" data-rot="8"></div>
+    <svg class="hero-spark s1" viewBox="0 0 32 32" width="28" height="28"><path d="M16 2l3.4 9.6L29 15l-9.6 3.4L16 28l-3.4-9.6L3 15l9.6-3.4Z" fill="#ff4a1c" stroke="#16130d" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <svg class="hero-spark s2" viewBox="0 0 32 32" width="22" height="22"><path d="M16 2l3.4 9.6L29 15l-9.6 3.4L16 28l-3.4-9.6L3 15l9.6-3.4Z" fill="#22c55e" stroke="#16130d" stroke-width="2.2" stroke-linejoin="round"/></svg>
+    <div class="hero-phone">
+      <div class="hp-top">
+        <span>9:27</span>
+        <span class="hp-notch"></span>
+        <span class="hp-icons"><i></i><i></i></span>
+      </div>
+      <div class="hp-title">Drop chat.<br>Crown the crew.</div>
+      <div class="hp-bar"><span># WhatsApp Export.zip</span><b>+</b></div>
+      <div class="hp-grid">
+        <div class="hp-tile mint"><i class="hp-tab"></i><span class="hp-ico stk-ico" data-sticker="lightning-bolt" aria-hidden="true"></span><b>13+ Stories</b><small>Swipe &amp; share</small></div>
+        <div class="hp-tile cream"><i class="hp-tab"></i><span class="hp-ico stk-ico" data-sticker="player-deck" aria-hidden="true"></span><b>Player Cards</b><small>OVR 40–99</small></div>
+        <div class="hp-tile sky"><i class="hp-tab"></i><span class="hp-ico stk-ico" data-sticker="clapper-reel" aria-hidden="true"></span><b>Movie Poster</b><small>Full cast billing</small></div>
+        <div class="hp-tile lilac"><i class="hp-tab"></i><span class="hp-ico stk-ico" data-sticker="till-receipt" aria-hidden="true"></span><b>Till Receipt</b><small>Year in numbers</small></div>
+      </div>
+      <div class="hp-mini">
+        <img data-show="hostel-player-1" width="540" height="960" alt="" decoding="async">
+        <div class="hp-mini-copy">
+          <small>720×1280 H.264 MP4</small>
+          <b>Reels + Custom Beats</b>
+          <span>Ready in seconds</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-badge"><span>Wrapped!</span></div>
+    <div class="hero-toast t1">
+      <img data-show="hostel-talker" width="540" height="960" alt="" fetchpriority="high">
+      <div><small><i class="dot tomato"></i> THE HEARTBEAT</small><b>Powers 38% of the entire chat</b></div>
+    </div>
+    <div class="hero-toast t2">
+      <img data-show="family-ghost" width="540" height="960" alt="" decoding="async">
+      <div><small><i class="dot lilac"></i> THE LEGEND</small><b>2 texts all year. Zero misses.</b></div>
+    </div>
+    <svg class="hero-mascot" viewBox="0 0 210 185" aria-hidden="true">
+      <ellipse cx="96" cy="173" rx="68" ry="8" fill="#16130d" fill-opacity=".16"/>
+      <path d="M58 134l-10 31h-15c-4 0-5 7 1 7h19l12-35" fill="#16130d" stroke="#16130d" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M92 134l10 31h16c4 0 5 7-1 7H97l-12-35" fill="#16130d" stroke="#16130d" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="30" y="34" width="84" height="104" rx="20" fill="#ffd84d" stroke="#16130d" stroke-width="4.5"/>
+      <path d="M40 46v72" stroke="#fff9d6" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <g transform="rotate(-14 28 34)">
+        <rect x="13" y="20" width="28" height="28" rx="8" fill="#ff4a1c" stroke="#16130d" stroke-width="3.5"/>
+        <path d="M27 26l2.1 4.9 5.3.5-4 3.4 1.2 5.2-4.6-2.8-4.6 2.8 1.2-5.2-4-3.4 5.3-.5Z" fill="#ffd84d"/>
+      </g>
+      <circle cx="58" cy="70" r="6" fill="#16130d"/><circle cx="60" cy="68" r="2" fill="#fff"/>
+      <circle cx="88" cy="70" r="6" fill="#16130d"/><circle cx="90" cy="68" r="2" fill="#fff"/>
+      <path d="M51 58q7-4 14 0M81 58q7-4 14 0" fill="none" stroke="#16130d" stroke-width="3.2" stroke-linecap="round"/>
+      <ellipse cx="48" cy="80" rx="5.5" ry="3.2" fill="#ff8fab"/>
+      <ellipse cx="98" cy="80" rx="5.5" ry="3.2" fill="#ff8fab"/>
+      <path d="M59 84q14 16 28 0Z" fill="#16130d" stroke="#16130d" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M67 91q6-4 12 0q-6 4-12 0Z" fill="#ff6f91"/>
+      <g transform="translate(86 68)">
+        <rect x="6" y="4" width="32" height="42" rx="6" transform="rotate(-16 22 25)" fill="#2340ff" stroke="#16130d" stroke-width="3.2"/>
+        <rect x="28" y="-4" width="32" height="42" rx="6" transform="rotate(4 44 17)" fill="#22c55e" stroke="#16130d" stroke-width="3.2"/>
+        <rect x="52" y="4" width="32" height="42" rx="6" transform="rotate(20 68 25)" fill="#ff6fb5" stroke="#16130d" stroke-width="3.2"/>
+        <rect x="70" y="16" width="26" height="34" rx="5" transform="rotate(32 83 33)" fill="#ffd84d" stroke="#16130d" stroke-width="3"/>
+        <path d="M2 28h92l-10 46H12Z" fill="#fffdf5" stroke="#16130d" stroke-width="4.2" stroke-linejoin="round"/>
+        <path d="M8 38h80" stroke="#16130d" stroke-width="2.2" stroke-dasharray="5 4" opacity=".35"/>
+        <circle cx="48" cy="52" r="12" fill="#ffd84d" stroke="#16130d" stroke-width="3.2"/>
+        <path d="M43 52l3.5 3.5 6.5-7" fill="none" stroke="#16130d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M30 92q-14 14 10 22M114 90q12 8 8 20" fill="none" stroke="#16130d" stroke-width="5.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+</div>
+
+<div class="spec-strip" aria-label="Platform capabilities">
+  <div class="spec-item"><b>13+</b><span>Story cards per export</span></div>
+  <div class="spec-item"><b>9</b><span>Format styles built in</span></div>
+  <div class="spec-item"><b>50</b><span>Interactive crayon SVGs</span></div>
+  <div class="spec-item accent"><b>0 KB</b><span>Uploaded to any server</span></div>
+</div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><i class="stk-ico" data-sticker="trophy-cup"></i>THE HEARTBEAT</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="meme-crown"></i>THE LEGEND</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="night-owl"></i>3 AM NIGHT OWL</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="rocket-send"></i>REPLY ROCKET</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="clapper-reel"></i>MOVIE POSTER</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="till-receipt"></i>CHAT RECEIPT</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="chart-bars"></i>REPORT CARD</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="music-note"></i>DHOL &amp; 808 REELS</span><i class="stk-ico stk-star" data-sticker="golden-star"></i>
+    <span><i class="stk-ico" data-sticker="trophy-cup"></i>THE HEARTBEAT</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="meme-crown"></i>THE LEGEND</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="night-owl"></i>3 AM NIGHT OWL</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="rocket-send"></i>REPLY ROCKET</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="clapper-reel"></i>MOVIE POSTER</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="till-receipt"></i>CHAT RECEIPT</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="chart-bars"></i>REPORT CARD</span><i class="stk-ico stk-star" data-sticker="golden-star"></i><span><i class="stk-ico" data-sticker="music-note"></i>DHOL &amp; 808 REELS</span><i class="stk-ico stk-star" data-sticker="golden-star"></i>
+  </div>
+</div>
+
+<section class="band bento-band" id="formats" aria-labelledby="fmt-h">
+  <div class="sec-head">
+    <button type="button" class="stk stk-head-l" data-sticker="camera-snap" data-note="Story Reels" data-rot="-9"></button>
+    <button type="button" class="stk stk-head-r" data-sticker="meme-crown" data-note="Crown the crew" data-rot="9"></button>
+    <span class="sec-kicker">NINE DECK STYLES IN ONE DROP</span>
+    <h2 id="fmt-h">One chat file. Nine viral formats.</h2>
+    <p>Upload once and switch formats anytime—whether you want Instagram-ready story decks, FIFA-style player cards, breaking-news front pages, Spotify-style mixtapes, or VIP boarding passes.</p>
+  </div>
+  <div class="bento">
+    <article class="bcard wide lemon-card">
+      <button type="button" class="stk stk-corner" data-sticker="cassette-tape" data-note="4 auto beats" data-rot="-7"></button>
+      <div class="bcard-copy">
+        <span class="btag">01 · STORY DECK</span>
+        <h3>13+ Story Cards &amp; Auto-Synced MP4 Reels</h3>
+        <p>Swipe through Peak Hour, Reply Speed, Catchphrases, Heatmap, Most Likely To, and your personal spotlight—then render a 720p H.264 Reel with procedural music.</p>
+        <div class="bpills"><span>Party Beat</span><span>Dhol Groove</span><span>Arcade 8-Bit</span><span>Comedy</span></div>
+      </div>
+      <div class="bcard-preview"><img data-show="hostel-talker" width="540" height="960" alt="Story card preview"></div>
+    </article>
+    <article class="bcard ink-card">
+      <button type="button" class="stk stk-corner" data-sticker="golden-star" data-note="OVR 99" data-rot="10"></button>
+      <div class="bcard-copy">
+        <span class="btag">02 · TRADING CARDS</span>
+        <h3>Player Cards</h3>
+        <p>Every member gets an OVR rating (40–99), rarity tier, 6 chat stats, a special move, and a custom mascot.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="hostel-player-1" width="540" height="960" alt="Player card preview"></div>
+    </article>
+    <article class="bcard sky-card">
+      <button type="button" class="stk stk-corner" data-sticker="clapper-reel" data-note="Blockbuster" data-rot="-8"></button>
+      <div class="bcard-copy">
+        <span class="btag">03 · CINEMA</span>
+        <h3>Movie Poster</h3>
+        <p>Turns your entire crew into an unscripted blockbuster cast with custom taglines and billing.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="goa-poster" width="540" height="960" alt="Movie poster preview"></div>
+    </article>
+    <article class="bcard mint-card">
+      <button type="button" class="stk stk-corner" data-sticker="chai-biscuit" data-note="Full marks" data-rot="8"></button>
+      <div class="bcard-copy">
+        <span class="btag">04 · GRADES</span>
+        <h3>Report Card</h3>
+        <p>Everyone gets graded A+ to C across Talking, Replies, Night, Memes &amp; Laughs—with teacher remarks.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="goa-report" width="540" height="960" alt="Report card preview"></div>
+    </article>
+    <article class="bcard cream-card has-tape">
+      <span class="washi tr mint-tape" aria-hidden="true"></span>
+      <button type="button" class="stk stk-corner" data-sticker="samosa-snack" data-note="Midnight fuel" data-rot="7"></button>
+      <div class="bcard-copy">
+        <span class="btag">05 &amp; 06 · EXTRAS</span>
+        <h3>Till Receipt &amp; Facts Label</h3>
+        <p>Print the year as a thermal supermarket receipt or a sharp nutrition-facts breakdown.</p>
+      </div>
+      <div class="bcard-dual">
+        <img data-show="goa-receipt" width="540" height="960" alt="Receipt preview">
+        <img data-show="family-label" width="540" height="960" alt="Nutrition label preview">
+      </div>
+    </article>
+    <article class="bcard news-card">
+      <button type="button" class="stk stk-corner" data-sticker="camera-snap" data-note="Extra! Extra!" data-rot="-9"></button>
+      <div class="bcard-copy">
+        <span class="btag">07 · FRONT PAGE</span>
+        <h3>The Daily Bakaiti</h3>
+        <p>Turns your chat into a breaking-news tabloid front page with lead headlines, live wire stats &amp; pull quotes.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="goa-news" width="540" height="960" alt="Newspaper front page preview"></div>
+    </article>
+    <article class="bcard mixtape-card">
+      <button type="button" class="stk stk-corner" data-sticker="cassette-tape" data-note="Now spinning" data-rot="8"></button>
+      <div class="bcard-copy">
+        <span class="btag">08 · SOUNDTRACK</span>
+        <h3>Mixtape LP</h3>
+        <p>Packages your year as a collector vinyl sleeve + Spotify-style tracklist built from catchphrases and peaks.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="hostel-mixtape" width="540" height="960" alt="Mixtape album preview"></div>
+    </article>
+    <article class="bcard boarding-card">
+      <button type="button" class="stk stk-corner" data-sticker="rocket-send" data-note="First class" data-rot="10"></button>
+      <div class="bcard-copy">
+        <span class="btag">09 · TRAVEL TICKET</span>
+        <h3>Boarding Pass</h3>
+        <p>First-class Bakaiti Airways pass complete with flight route, gate hour, baggage media count &amp; tear-off stub.</p>
+      </div>
+      <div class="bcard-preview sm"><img data-show="goa-boarding" width="540" height="960" alt="Boarding pass preview"></div>
+    </article>
+  </div>
+
+  <div class="stk-sheet has-tape" id="sticker-pack" aria-labelledby="stk-h">
+    <span class="washi tl" aria-hidden="true"></span>
+    <span class="washi tr pink-tape" aria-hidden="true"></span>
+    <div class="stk-sheet-head">
+      <div>
+        <h3 id="stk-h">Bakaiti Crayon Sticker Pack (50 Interactive SVGs)</h3>
+        <p class="stk-sheet-sub">Hand-cut gouache &amp; crayon artwork built for BakaitiWrapped — tap to bounce, drag to peel &amp; stick, double-click to reset, or download any SVG.</p>
+      </div>
+      <div class="row">
+        <button type="button" class="btn sm lemon-solid" id="stk-random"><span>Surprise me!</span></button>
+        <button type="button" class="btn sm alt" id="stk-shuffle"><span>Shuffle</span></button>
+        <button type="button" class="btn sm alt" id="stk-mode" aria-pressed="false"><span>Stamp Ink Mode</span></button>
+        <button type="button" class="btn sm alt" id="stk-reset"><span>Reset</span></button>
+      </div>
+    </div>
+    <div class="stk-bar">
+      <div class="seg stk-cats" role="group" aria-label="Sticker categories">
+        <button type="button" data-stk-cat="all" aria-pressed="true">All (50)</button>
+        <button type="button" data-stk-cat="vibes" aria-pressed="false">Chat Vibes</button>
+        <button type="button" data-stk-cat="food" aria-pressed="false">Chai &amp; Snacks</button>
+        <button type="button" data-stk-cat="party" aria-pressed="false">Party &amp; Reels</button>
+        <button type="button" data-stk-cat="doodles" aria-pressed="false">Cute Doodles</button>
+      </div>
+    </div>
+    <div class="stk-tray" id="stk-tray" aria-label="Interactive sticker sheet"></div>
+    <div class="stk-foot">
+      <span class="stk-picked"><span class="stk-spot" id="stk-spot" aria-hidden="true"></span><span>Selected: <b id="stk-picked">Cutting Chai (chai-kulhad.svg)</b></span></span>
+      <div class="row">
+        <button type="button" class="btn sm alt" id="stk-copy"><span>Copy SVG</span></button>
+        <button type="button" class="btn sm lemon-solid" id="stk-dl"><span>Download .SVG</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink" id="examples" aria-labelledby="ex-h">
+  <div class="sec-head">
+    <button type="button" class="stk stk-head-l" data-sticker="seen-ghost" data-note="Seen-zoned" data-rot="-12"></button>
+    <button type="button" class="stk stk-head-r" data-sticker="mirchi-flame" data-note="Spicy banter" data-rot="11"></button>
+    <span class="sec-kicker dark">LIVE GALLERY</span>
+    <h2 id="ex-h">Swipe through real output styles.</h2>
+    <p>Every card below comes straight from our in-browser rendering engine at 1080×1920 resolution. Regional names and Hinglish banter adapt automatically—these are demo groups.</p>
+  </div>
+  <div class="strip" id="strip" tabindex="0" aria-label="Example cards">
+    <figure><img data-show="hostel-talker" width="540" height="960" loading="lazy" alt="The Heartbeat card for Hostel 4B: who sent the most messages." data-alt="The Heartbeat card for {g}: who sent the most messages."><figcaption data-g="hostel">Hostel 4B</figcaption></figure>
+    <figure><img data-show="family-ghost" width="540" height="960" loading="lazy" alt="The Legend card for Sharma Parivar: the member whose rare messages count most." data-alt="The Legend card for {g}: the member whose rare messages count most."><figcaption data-g="family">Sharma Parivar</figcaption></figure>
+    <figure><img data-show="hostel-player-1" width="540" height="960" loading="lazy" alt="Player card for the Heartbeat of Hostel 4B: rated 98, legendary." data-alt="Player card for the Heartbeat of {g}: rated 98, legendary."><figcaption data-g="hostel" data-suffix=", player card">Hostel 4B, player card</figcaption></figure>
+    <figure><img data-show="goa-poster" width="540" height="960" loading="lazy" alt="Movie poster style for Goa Gang: the group as a film, starring every member as a movie character." data-alt="Movie poster style for {g}: the group as a film, starring every member as a movie character."><figcaption data-g="goa" data-suffix=", movie poster">Goa Gang, movie poster</figcaption></figure>
+    <figure><img data-show="goa-report" width="540" height="960" loading="lazy" alt="Report card style for Goa Gang: grades for talking, replies, night, memes and laughs, with the teacher's remarks." data-alt="Report card style for {g}: grades for talking, replies, night, memes and laughs, with the teacher's remarks."><figcaption data-g="goa" data-suffix=", report card">Goa Gang, report card</figcaption></figure>
+    <figure><img data-show="goa-you" width="540" height="960" loading="lazy" alt="Your own card for a member of Goa Gang: you were The Night Owl." data-alt="Your own card for a member of {g}: you were The Night Owl."><figcaption data-g="goa" data-suffix=", your card">Goa Gang, your card</figcaption></figure>
+    <figure><img data-show="family-player-2" width="540" height="960" loading="lazy" alt="Player card for a member of Sharma Parivar: The Entertainer." data-alt="Player card for a member of {g}: The Entertainer."><figcaption data-g="family" data-suffix=", player card">Sharma Parivar, player card</figcaption></figure>
+    <figure><img data-show="goa-receipt" width="540" height="960" loading="lazy" alt="Receipt style for Goa Gang: messages, people and stats printed like a till receipt." data-alt="Receipt style for {g}: messages, people and stats printed like a till receipt."><figcaption data-g="goa" data-suffix=", receipt">Goa Gang, receipt</figcaption></figure>
+    <figure><img data-show="family-label" width="540" height="960" loading="lazy" alt="Nutrition label style for Sharma Parivar: Bakaiti Facts." data-alt="Nutrition label style for {g}: Bakaiti Facts."><figcaption data-g="family" data-suffix=", label">Sharma Parivar, label</figcaption></figure>
+    <figure><img data-show="goa-news" width="540" height="960" loading="lazy" alt="Newspaper front page style for Goa Gang: The Daily Bakaiti." data-alt="Newspaper front page style for {g}: The Daily Bakaiti."><figcaption data-g="goa" data-suffix=", front page">Goa Gang, front page</figcaption></figure>
+    <figure><img data-show="hostel-mixtape" width="540" height="960" loading="lazy" alt="Mixtape LP album tracklist style for Hostel 4B." data-alt="Mixtape LP album tracklist style for {g}."><figcaption data-g="hostel" data-suffix=", mixtape LP">Hostel 4B, mixtape LP</figcaption></figure>
+    <figure><img data-show="goa-boarding" width="540" height="960" loading="lazy" alt="Boarding pass ticket style for Goa Gang: Bakaiti Airways." data-alt="Boarding pass ticket style for {g}: Bakaiti Airways."><figcaption data-g="goa" data-suffix=", boarding pass">Goa Gang, boarding pass</figcaption></figure>
+    <figure><img data-show="office-night" width="540" height="960" loading="lazy" alt="Peak hour card for Office Chai: 4 PM." data-alt="Peak hour card for {g}: 4 PM."><figcaption data-g="office">Office Chai</figcaption></figure>
+    <figure><img data-show="goa-emoji" width="540" height="960" loading="lazy" alt="Emoji of the year card for Goa Gang." data-alt="Emoji of the year card for {g}."><figcaption data-g="goa">Goa Gang</figcaption></figure>
+    <figure><img data-show="office-speed" width="540" height="960" loading="lazy" alt="Reply speed card for Office Chai." data-alt="Reply speed card for {g}."><figcaption data-g="office">Office Chai</figcaption></figure>
+    <figure><img data-show="family-evidence" width="540" height="960" loading="lazy" alt="The evidence card for Sharma Parivar: the meme dealer and the editor." data-alt="The evidence card for {g}: the meme dealer and the editor."><figcaption data-g="family">Sharma Parivar</figcaption></figure>
+    <figure><img data-show="hostel-persona" width="540" height="960" loading="lazy" alt="Group personality card for Hostel 4B." data-alt="Group personality card for {g}."><figcaption data-g="hostel">Hostel 4B</figcaption></figure>
+    <figure><img data-show="goa-bigday" width="540" height="960" loading="lazy" alt="Biggest day card for Goa Gang." data-alt="Biggest day card for {g}."><figcaption data-g="goa">Goa Gang</figcaption></figure>
+    <figure><img data-show="football-awards" width="540" height="960" loading="lazy" alt="The awards card for Sunday Football." data-alt="The awards card for {g}."><figcaption data-g="football">Sunday Football</figcaption></figure>
+  </div>
+  <div class="strip-track" id="strip-track" aria-hidden="true"><i id="strip-thumb"></i></div>
+  <div class="strip-nav">
+    <p class="small">All groups, names and messages shown here are demo examples.</p>
+    <div class="row"><button class="btn sm alt-ink" type="button" id="strip-prev" aria-label="Scroll examples back"><span>Back</span></button><button class="btn sm lemon" type="button" id="strip-next" aria-label="Scroll examples forward"><span>More</span></button></div>
+  </div>
+</section>
+
+<section class="band globe-band" id="globe" aria-labelledby="gl-h">
+  <div class="sec-head">
+    <button type="button" class="stk stk-head-l" data-sticker="rocket-send" data-note="7 global regions" data-rot="-10"></button>
+    <button type="button" class="stk stk-head-r" data-sticker="lightning-bolt" data-note="Instant switch" data-rot="12"></button>
+    <span class="sec-kicker">35 DEMO GROUPS ACROSS 7 REGIONS</span>
+    <h2 id="gl-h">Spin the world of group banter.</h2>
+    <p>Drag the globe and tap any city pin to preview a fictional group chat from Delhi to Boston, Lagos to Tokyo—and test their interactive story deck.</p>
+  </div>
+  <div class="gl">
+    <div class="gl-stage" id="gl-stage" role="group" aria-label="Globe of made-up example groups. Drag to spin, or tab through the pins."></div>
+    <div class="gl-panel has-tape" id="gl-panel" aria-live="polite" hidden>
+      <span class="washi tr" aria-hidden="true"></span>
+      <div class="gl-card"><div class="gl-slot" id="gl-card"></div></div>
+      <div class="gl-info">
+        <p class="gl-place"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="gl-place"></span></p>
+        <h3 id="gl-group"></h3>
+        <p class="gl-meta" id="gl-meta"></p>
+        <p class="gl-tag">Made-up group</p>
+        <div class="row"><button class="btn" type="button" id="gl-watch"><span>Watch their awards</span></button><a class="btn alt" href="#make"><span>Wrap your own</span></a></div>
+      </div>
+    </div>
+  </div>
+  <p class="small gl-note">Every pin shows fictional sample data. Real user chats are never stored or displayed here.</p>
+</section>
+
+<section class="band" id="make" aria-labelledby="make-h">
+  <div class="sec-head">
+    <button type="button" class="stk stk-head-l" data-sticker="megaphone-banter" data-note="Zero waiting" data-rot="-8"></button>
+    <button type="button" class="stk stk-head-r" data-sticker="offline-lock" data-note="In-tab RAM only" data-rot="9"></button>
+    <span class="sec-kicker">THE STUDIO</span>
+    <h2 id="make-h">Build your group's deck</h2>
+    <p>Four quick steps—takes under 60 seconds. Your file stays inside your browser memory and disappears the moment you close the tab.</p>
+  </div>
+  <div class="flow">
+    <div class="sticker step current has-tape" id="step1">
+      <span class="washi tl" aria-hidden="true"></span>
+      <div class="step-h"><span class="num">1</span><h3>Export your WhatsApp chat</h3></div>
+      <div class="inapp" id="inapp" role="note" hidden>
+        <p id="inapp-text"></p>
+        <div class="inapp-btns"><a class="btn" id="inapp-open" hidden><span>Open in your browser</span></a><a class="btn alt" id="inapp-wa"><span>Send me the link on WhatsApp</span></a></div>
+        <p class="inapp-or" id="inapp-or"></p>
+      </div>
+      <div class="seg tabs" role="group" aria-label="Your device">
+        <button type="button" id="t-ios" aria-pressed="true">iPhone</button>
+        <button type="button" id="t-and" aria-pressed="false">Android</button>
+        <button type="button" id="t-pc" aria-pressed="false">Laptop</button>
+      </div>
+      <ol class="steps" id="steps-ios">
+        <li><b>Open the group</b> in WhatsApp and tap its name at the top.</li>
+        <li><b>Scroll down</b> and tap <b>Export chat</b>.</li>
+        <li>Pick <b>Without media</b>—it exports faster and captures more messages.</li>
+        <li>Tap <b>Save to Files</b>, then move to Step 2 below (it sits right at the top of <b>Recents</b>).</li>
+      </ol>
+      <div id="steps-and" hidden>
+      <ol class="steps">
+        <li id="and-add"><b>Install BakaitiWrapped</b> (once)<span id="and-how">: in Chrome, tap <b>⋮</b> at the top right, then <b>Install and create shortcut</b>, then <b>Install</b>, and <b>Install</b> again on the next screen. Pick Install, not Create shortcut: only Install puts BakaitiWrapped in WhatsApp's share menu. Some phones say <b>Add to Home screen</b>: same thing.</span> <button class="btn" type="button" id="install-now" hidden><span>Install now</span></button><a class="btn" id="and-chrome" hidden><span>Open in Chrome</span></a></li>
+        <li><b>Open the group</b> in WhatsApp, tap <b>⋮</b> at the top right, then <b>More</b>.</li>
+        <li>Tap <b>Export chat</b>, then <b>Without media</b>.</li>
+        <li>In the share menu, tap <b>BakaitiWrapped</b>. Your chat opens here straight away, with no file to find.</li>
+      </ol>
+      <p class="small" id="and-alt"><b>No BakaitiWrapped in the share menu?</b> Do step 1 first, then export again.</p>
+      </div>
+      <div id="steps-pc" hidden>
+        <p>On a laptop (Windows and Mac), WhatsApp Desktop and WhatsApp Web can export chats directly too.</p>
+        <ol class="steps">
+          <li><b>Open the group</b> in WhatsApp.</li>
+          <li><b>Windows or WhatsApp Web:</b> click <b>⋮</b> at the top right, then <b>Export chat</b>. <b>Mac:</b> click the group's name at the top, then <b>Export chat</b>.</li>
+          <li>Choose <b>All messages</b> (on Mac, <b>Without media</b>) and save the ZIP. Drop it into Step 2 below.</li>
+        </ol>
+        <p><b>Don't see Export chat?</b> Update WhatsApp Desktop, or export on your phone via the <a href="#step1" data-tab="ios">iPhone steps</a> or the <a href="#step1" data-tab="and">Android steps</a>, then forward the file to yourself via AirDrop or WhatsApp <b>Message yourself</b>.</p>
+        <div class="qr" id="qrbox" hidden>
+          <div class="qr-img" id="qr" aria-hidden="true"></div>
+          <p class="small">Prefer doing it straight on your phone? Scan this QR code.</p>
+        </div>
+      </div>
+      <button class="btn block step-next" type="button" id="step1done"><span>Done, I have my chat file</span></button>
+    </div>
+
+    <div class="sticker step picker has-tape" id="drop">
+      <span class="washi tl mint-tape" aria-hidden="true"></span>
+      <div class="step-h"><span class="num">2</span><h3>Drop your export file</h3></div>
+      <div class="drop-art" aria-hidden="true">
+        <svg viewBox="0 0 120 76" width="110" height="70">
+          <rect x="14" y="26" width="92" height="44" rx="10" fill="#ffd84d" stroke="#16130d" stroke-width="3"/>
+          <rect x="40" y="6" width="40" height="48" rx="6" fill="#ffffff" stroke="#16130d" stroke-width="3"/>
+          <path d="M49 18h22M49 27h22M49 36h14" stroke="#16130d" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="88" cy="54" r="14" fill="#22c55e" stroke="#16130d" stroke-width="3"/>
+          <path d="M88 47v13m-5-5 5 5 5-5" fill="none" stroke="#16130d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <label class="btn lg block lemon-solid" for="file" id="filebtn"><span>Choose your chat export</span></label>
+      <input type="file" id="file" accept=".zip,.txt,text/plain,application/zip">
+      <p class="small center" id="drop-hint">Accepts .zip or .txt exports (even multi-GB "with media" archives). Drag &amp; drop works on desktop.</p>
+      <p class="loaded" id="loaded" hidden></p>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="sticker step locked" id="step3">
+      <div class="step-h"><span class="num">3</span><h3>Personalise your deck</h3></div>
+      <p class="small lockmsg">Unlocks as soon as you load a chat file.</p>
+      <div class="tweak step-body">
+        <label class="field" for="me">Who are you in this chat?<select id="me"><option value="">Pick your name to get your own card</option></select></label>
+        <label class="field" for="gname">Title shown on every card<input id="gname" maxlength="40" autocomplete="off"></label>
+        <div class="field"><span>Time window</span>
+          <div class="seg" role="group" aria-label="Date range"><button type="button" id="r-year" aria-pressed="true">2026</button><button type="button" id="r-all" aria-pressed="false">All time</button></div>
+        </div>
+        <label class="check"><input type="checkbox" id="blur"> Hide names (for posting publicly outside the group)</label>
+        <button class="btn block step-next" type="button" id="step3done"><span>Done, show my cards</span></button>
+      </div>
+    </div>
+
+    <div class="sticker step locked" id="step4">
+      <div class="step-h"><span class="num">4</span><h3>Preview &amp; export</h3></div>
+      <p class="small lockmsg">Appears right after Step 3.</p>
+      <div class="step-body cards-step">
+        <div class="field"><span>Choose deck format</span>
+          <div class="seg style" role="group" aria-label="Card style"><button type="button" data-style="stories" aria-pressed="true">Story cards</button><button type="button" data-style="players" aria-pressed="false">Player cards</button><button type="button" data-style="poster" aria-pressed="false">Movie poster</button><button type="button" data-style="report" aria-pressed="false">Report card</button><button type="button" data-style="receipt" aria-pressed="false">Receipt</button><button type="button" data-style="label" aria-pressed="false">Nutrition label</button><button type="button" data-style="news" aria-pressed="false">Front page</button><button type="button" data-style="mixtape" aria-pressed="false">Mixtape LP</button><button type="button" data-style="boarding" aria-pressed="false">Boarding pass</button></div>
+        </div>
+        <div class="gets" id="stylenote" aria-live="polite"></div>
+        <p class="note" id="srcnote"></p>
+        <div class="viewer">
+          <div class="segs" id="segs" aria-hidden="true"></div>
+          <div class="stage">
+            <div class="scroller" id="scroller" tabindex="0" aria-label="Cards. Use the left and right arrow keys."></div>
+            <button class="arrow prev" type="button" id="prev" aria-label="Previous card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="arrow next" type="button" id="next" aria-label="Next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+          <div class="vnav"><span class="count" id="count">1 / 12</span></div>
+        </div>
+        <div class="mainact" id="mainact">
+          <button class="btn block lg lemon-solid" type="button" id="video" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg><span>Make the video</span></button>
+          <p class="small" id="videohint" hidden></p>
+          <label class="check" id="musicrow" hidden><input type="checkbox" id="music" checked> Include custom beat in the video</label>
+        </div>
+        <div class="share">
+          <p class="or" id="orpics" hidden>Or keep the cards as pictures</p>
+          <div class="row">
+            <button class="btn alt" type="button" id="share" hidden><span>Share this card</span></button>
+            <button class="btn alt" type="button" id="save"><span>Save this card</span></button>
+            <button class="btn alt" type="button" id="saveall"><span>Save all 12</span></button>
+            <button class="btn alt" type="button" id="play"><span>Play fullscreen</span></button>
+            <button class="btn alt" type="button" id="copy"><span>Copy recap text</span></button>
+          </div>
+          <p class="status" id="sstatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="tip" id="installtip" hidden>
+          <p><b>Skip the file browser next time.</b> Install BakaitiWrapped on Android, then tap <b>Export chat</b> → <b>BakaitiWrapped</b> straight from WhatsApp.</p>
+          <button class="btn sm" type="button" id="install"><span>Install</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper" id="how" aria-labelledby="how-h">
+  <div class="sec-head">
+    <span class="sec-kicker">THREE MOVES. ZERO SIGN-UP.</span>
+    <h2 id="how-h">From export to trophies in 30 seconds</h2>
+    <p>No passwords, no cloud queues, no waiting for an email link.</p>
+  </div>
+  <div class="how">
+    <article class="sticker how-card h1 has-tape">
+      <span class="washi tl" aria-hidden="true"></span>
+      <div class="how-top"><span class="how-num">01</span><button type="button" class="stk how-sticker" data-sticker="chat-lol" data-note="Step 1" data-rot="-6"></button><span class="how-tag mint">In WhatsApp</span></div>
+      <svg viewBox="0 0 180 120" aria-hidden="true"><circle cx="90" cy="60" r="48" fill="#d9fbe5"/><rect x="58" y="10" width="56" height="98" rx="11" fill="#16130d"/><rect x="63" y="20" width="46" height="78" rx="5" fill="#fffdf5"/><rect x="68" y="28" width="28" height="9" rx="4" fill="#e9e3cf"/><rect x="76" y="42" width="28" height="9" rx="4" fill="#ffd84d"/><rect x="68" y="56" width="22" height="9" rx="4" fill="#e9e3cf"/><rect x="70" y="72" width="32" height="16" rx="4" fill="#22c55e" stroke="#16130d" stroke-width="2"/><path d="M122 60h30m-10-10 10 10-10 10" stroke="#ff4a1c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Export without media</h3>
+      <p>Open any group in WhatsApp, hit <b>Export chat → Without media</b>, and save the small .zip or .txt file.</p>
+    </article>
+    <article class="sticker how-card h2 has-tape">
+      <span class="washi mint-tape" aria-hidden="true"></span>
+      <div class="how-top"><span class="how-num">02</span><button type="button" class="stk how-sticker" data-sticker="lightning-bolt" data-note="< 2 sec" data-rot="5"></button><span class="how-tag lemon">Local Engine</span></div>
+      <svg viewBox="0 0 180 120" aria-hidden="true"><circle cx="90" cy="60" r="48" fill="#fff3c4"/><rect x="34" y="56" width="112" height="52" rx="12" fill="#16130d"/><rect x="42" y="64" width="96" height="36" rx="7" fill="#ffd84d"/><rect x="70" y="10" width="40" height="50" rx="6" fill="#ffffff" stroke="#16130d" stroke-width="4"/><path d="M79 25h22M79 34h22M79 43h14" stroke="#16130d" stroke-width="4" stroke-linecap="round"/><path d="M90 68v22m-9-9 9 9 9-9" stroke="#16130d" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Drop it in the Studio</h3>
+      <p>BakaitiWrapped parses timestamps, streaks, reply speeds, and emoji habits right inside your tab in under two seconds.</p>
+    </article>
+    <article class="sticker how-card h3 has-tape">
+      <span class="washi tr pink-tape" aria-hidden="true"></span>
+      <div class="how-top"><span class="how-num">03</span><button type="button" class="stk how-sticker" data-sticker="till-receipt" data-note="Share Reel" data-rot="-7"></button><span class="how-tag lilac">Group Chaos</span></div>
+      <svg viewBox="0 0 180 120" aria-hidden="true"><circle cx="90" cy="60" r="48" fill="#f3e8ff"/><rect x="42" y="18" width="46" height="80" rx="9" fill="#2340ff" stroke="#16130d" stroke-width="3" transform="rotate(-11 65 58)"/><rect x="68" y="14" width="46" height="80" rx="9" fill="#ff4a1c" stroke="#16130d" stroke-width="3"/><rect x="94" y="18" width="46" height="80" rx="9" fill="#c6f432" stroke="#16130d" stroke-width="3" transform="rotate(11 117 58)"/><circle cx="138" cy="94" r="16" fill="#16130d"/><path d="M131 94h14m-6-6 6 6-6 6" stroke="#ffd84d" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h3>Share cards or Reels</h3>
+      <p>Export crisp 1080×1920 PNGs or a beat-synced MP4 video back to the group. Flip on Hide names for public stories.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band tomato" id="privacy" aria-labelledby="pv-h">
+  <div class="privacy">
+    <div>
+      <span class="sec-kicker dark">PRIVACY BY ARCHITECTURE</span>
+      <h2 id="pv-h">Your chat never leaves your phone.</h2>
+      <p class="lede">Most "chat analyzer" sites beg you to upload private memories to a mystery server. BakaitiWrapped refuses to: everything runs strictly in your browser, then vanishes when you close the tab.</p>
+      <p class="proof has-tape"><span class="washi tr" aria-hidden="true"></span><b>Verify it yourself:</b> load this page, switch on Airplane Mode, and generate your deck—it works 100% offline. Or <a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener">audit the full source on GitHub</a>.</p>
+      <div class="row" style="margin-top:16px">
+        <button type="button" class="stk" style="--w:54px" data-sticker="check-badge" data-note="Verified zero upload" data-rot="-8"></button>
+        <button type="button" class="stk" style="--w:54px" data-sticker="offline-lock" data-note="Air-gapped tab" data-rot="6"></button>
+        <button type="button" class="stk" style="--w:54px" data-sticker="hundred-pct" data-note="100% local" data-rot="-4"></button>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><span class="fact-ico mint stk-ico" data-sticker="smart-phone" aria-hidden="true"></span><div><b>100% on-device parsing.</b> Your export stays in local RAM—never uploaded, never logged.</div></li>
+      <li><span class="fact-ico lemon stk-ico" data-sticker="offline-lock" aria-hidden="true"></span><div><b>Browser-enforced lock.</b> Strict <code>connect-src 'self'</code> security headers block external requests.</div></li>
+      <li><span class="fact-ico sky stk-ico" data-sticker="chat-lol" aria-hidden="true"></span><div><b>Text-only ZIP slicing.</b> Photos, voice notes, and videos in big archives are skipped completely.</div></li>
+      <li><span class="fact-ico lilac stk-ico" data-sticker="broom-sweep" aria-hidden="true"></span><div><b>Zero accounts or cookies.</b> No trackers, no ad pixels, and phone numbers auto-mask to last 4 digits.</div></li>
+    </ul>
+    <details class="under">
+      <summary>How this is enforced (technical proof)</summary>
+      <div>
+        <p>Anyone can verify every privacy guarantee in ten seconds:</p>
+        <ul>
+          <li><b>CSP header lock:</b> Served with <code>Content-Security-Policy: connect-src 'self'</code> so your browser itself blocks connections to third-party servers.</li>
+          <li><b>No backend database for chats:</b> BakaitiWrapped is pure static HTML/JS/CSS on Cloudflare Pages.</li>
+          <li><b>Anonymous daily event counters only:</b> Simple anonymous counters (<code>visit</code>, <code>open</code>, <code>cards</code>, <code>video</code>, <code>video_saved</code>, <code>sample</code>, <code>leave</code>) with coarse device/browser labels help see which phones fail video export—zero names, messages, IPs, or cookies.</li>
+          <li><b>Streaming ZIP central-directory reader:</b> Even a 2 GB "with media" export only slices out the tiny <code>.txt</code> chat file from the end of the archive.</li>
+          <li><b>On-device MP4 &amp; Web Audio synthesis:</b> Videos encode locally at 720×1280 via WebCodecs / MediaRecorder with music synthesized in Web Audio.</li>
+          <li><b>Tone-tested roasts:</b> Automated tests scan every card across all 7 regions so banter stays playful and never demeaning.</li>
+        </ul>
+        <p class="built-by"><img class="author-pic" src="/img/codewithevilxd.webp" width="56" height="56" alt="codewithevilxd" loading="lazy" decoding="async"><span>Built &amp; maintained by <b>codewithevilxd</b>. Inspect every single file: <a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener">github.com/codewithevilxd/BakaitiWrapped</a>.</span></p>
+        <ul class="trust" aria-label="Verifiable checks">
+          <li><a href="https://github.com/codewithevilxd/BakaitiWrapped/actions/workflows/tests.yml" target="_blank" rel="noopener"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>tests</span><span class="v ok">every push</span></a></li>
+          <li><a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener"><span class="k"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>open source</span><span class="v blue">MIT</span></a></li>
+          <li><a href="https://github.com/codewithevilxd/BakaitiWrapped/releases/latest" target="_blank" rel="noopener"><span class="k">release</span><span class="v lemon" data-version>v1.3.0</span></a></li>
+          <li><a href="/privacy.html"><span class="k">your chat</span><span class="v ok">never uploaded</span></a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h">
+  <div class="sec-head">
+    <button type="button" class="stk stk-head-l" data-sticker="night-owl" data-note="3 AM questions?" data-rot="-9"></button>
+    <button type="button" class="stk stk-head-r" data-sticker="cool-shades" data-note="Straight answers" data-rot="8"></button>
+    <span class="sec-kicker">GOT QUESTIONS?</span>
+    <h2 id="faq-h">Everything answered straight</h2>
+  </div>
+  <div class="faq">
+    <details><summary>Does my WhatsApp chat ever leave my phone?</summary><p>Never. Everything runs locally inside your browser tab—no servers, no AI cloud, and no uploads. Our Content-Security-Policy blocks any outbound connection to external domains.</p></details>
+    <details><summary>Does it work with Hinglish, Hindi, or regional chats?</summary><p>Yes. Exports from any language and phone locale (including Hinglish, Hindi, Tamil, Spanish, Arabic, and Portuguese) parse smoothly, with automatic Hinglish banter for Hinglish groups.</p></details>
+    <details><summary>What about Telegram, Instagram, or iMessage?</summary><p>WhatsApp is currently supported because it natively lets anyone export full chat logs cleanly from mobile or desktop.</p></details>
+    <details><summary>Should I pick With media or Without media?</summary><p>Pick Without media. It exports faster and packs up to 40,000 messages (versus 10,000 with media). If you already have a giant With media ZIP, BakaitiWrapped still slices out just the text without loading photos into RAM.</p></details>
+    <details><summary>Can I do this on a Windows laptop or Mac?</summary><p>Yes! Recent WhatsApp Desktop and Web versions support Export chat directly. Otherwise export on your phone and send the ZIP to yourself via Message yourself or AirDrop.</p></details>
+    <details><summary>Will other group members get notified when I export?</summary><p>No. WhatsApp never alerts anyone when you export a chat. They only find out when you drop the award cards back into the group.</p></details>
+    <details><summary>Is BakaitiWrapped completely free?</summary><p>100% free, zero watermarks you have to pay to remove, zero login, and zero ads.</p></details>
+    <details><summary>Can I share my cards on Instagram Stories or Reels?</summary><p>Yes! Switch on Hide names in Step 3 if you want initials masked before posting publicly, and export either PNG cards or a vertical MP4 Reel with built-in beat.</p></details>
+    <details><summary>Why are older messages missing from my stats?</summary><p>BakaitiWrapped analyses whatever is inside your export file. WhatsApp caps exports at the latest 40,000 messages, or fewer if you joined the group recently.</p></details>
+    <details><summary>Which devices and browsers work best?</summary><p>Chrome on Android, Safari on iPhone, and any modern desktop browser (Chrome, Edge, Firefox, Safari). Once loaded, it works offline too.</p></details>
+    <details><summary>Found a bug or want a new award card?</summary><p><a href="https://github.com/codewithevilxd/BakaitiWrapped/issues/new/choose" target="_blank" rel="noopener">Open an issue on GitHub</a> with your phone and browser details. Never attach your real chat file or unblurred screenshots.</p></details>
+    <details><summary>Who made BakaitiWrapped?</summary><p>Built and maintained by codewithevilxd as an open-source project on <a href="https://github.com/codewithevilxd" target="_blank" rel="me noopener">GitHub</a>. You can <a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener">read every line of the code</a>.</p></details>
+  </div>
+</section>
+
+<section class="band ink cta">
+  <button type="button" class="stk stk-head-l" data-sticker="trophy-cup" data-note="2026 Trophies" data-rot="-11"></button>
+  <button type="button" class="stk stk-head-r" data-sticker="confetti-cone" data-note="Crown the crew!" data-rot="10"></button>
+  <span class="sec-kicker dark">READY IN 30 SECONDS</span>
+  <h2>Your crew already wrote the jokes. Go crown them.</h2>
+  <a class="btn lg lemon" href="#make"><span>Wrap my group now</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg></a>
+</section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top" aria-label="BakaitiWrapped home"><span class="brand-box"><svg class="mk" aria-hidden="true"><use href="#mark"/></svg></span><span>BakaitiWrapped</span></a>
+  <div class="by">
+    <p class="byline"><span class="star">Your chat, crowned locally.</span> <img class="author-pic" src="/img/codewithevilxd.webp" width="56" height="56" alt="" decoding="async"><span class="built">Crafted with <span class="stk-inline" data-sticker="heart-fire" aria-hidden="true"></span> by <b>codewithevilxd</b></span><!-- social:start --><span class="me"> <span aria-hidden="true">(</span><a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener">GitHub</a><span aria-hidden="true">)</span></span><!-- social:end --></p>
+  </div>
+  <nav aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a class="btn sm alt" href="#top"><span>Top ↑</span></a></nav>
+  <div class="foot-follow"><!-- brand:start --><div class="reach"><p class="contact"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact: <a href="mailto:hello@bakaitiwrapped.lol">hello@bakaitiwrapped.lol</a></p></div><!-- brand:end --><!-- source:start --><p class="small"><b>Open source.</b> Zero uploads, zero servers—<a href="https://github.com/codewithevilxd/BakaitiWrapped" target="_blank" rel="noopener">inspect every line of code</a>.</p><!-- source:end --><p class="small">Independent open-source project by codewithevilxd. Not affiliated with WhatsApp or Meta.</p></div>
+  <div class="foot-wordmark" aria-hidden="true">BAKAITIWRAPPED</div>
+</footer>
+
+<a class="dock" href="#make" id="dock"><span>Wrap my group</span></a>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Your cards">
+  <div class="p-top">
+    <div class="p-segs" id="psegs"></div>
+    <div class="p-head"><span id="pgroup"></span><span class="p-hold" id="phold">Paused</span><button type="button" class="p-x" id="pclose" aria-label="Close"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div>
+  </div>
+  <div class="p-stage" id="pstage">
+    <div class="p-slot" id="pslot"></div>
+    <button type="button" class="p-tap l" id="ptapl" aria-label="Previous card"></button>
+    <button type="button" class="p-tap r" id="ptapr" aria-label="Next card"></button>
+  </div>
+  <div class="p-bar">
+    <button type="button" class="btn lemon" id="pshare"><span>Share</span></button>
+    <button type="button" class="btn alt-ink" id="psave"><span>Save image</span></button>
+    <button type="button" class="btn alt-ink" id="pvideo" hidden><span>Video</span></button>
+    <button type="button" class="btn lemon" id="pmake"><span>Wrap your own</span></button>
+  </div>
+</div>
+
+<div class="loader" id="loader" hidden aria-live="polite">
+  <svg class="l-mk" aria-hidden="true"><use href="#mark"/></svg>
+  <p id="lmsg">Unlocking your export…</p>
+  <div class="l-bar"><i id="lfill"></i></div>
+</div>
+
+<div class="modal" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <h3 id="mtitle"></h3>
+  <div id="mbody"></div>
+  <div class="row mbtns" id="mbtns"></div>
+</div></div>
+
+<div id="stage" aria-hidden="true"></div>
+<script type="module" src="js/region.js"></script>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/stickers.js"></script>
+</body>
+</html>
