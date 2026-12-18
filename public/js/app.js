@@ -806,7 +806,7 @@ const startDark = savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-colo
 document.documentElement.dataset.theme = startDark ? 'dark' : 'light';
 syncThemeIcons(startDark);
 const themeBtns = ['theme-toggle', 'theme-toggle-m'].map(id => $(id)).filter(Boolean);
-themeBtns.forEach(btn => symbiote(btn, { storageKey: 'bw-theme', duration: 1100 }));
+themeBtns.forEach(btn => symbiote(btn, { storageKey: 'bw-theme', duration: 900 }));
 new MutationObserver(() => syncThemeIcons(document.documentElement.dataset.theme === 'dark'))
   .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 themeBtns.forEach(btn => btn.addEventListener('click', () => syncThemeIcons(btn.getAttribute('aria-pressed') === 'true')));

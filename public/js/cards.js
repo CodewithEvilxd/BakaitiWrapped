@@ -8,6 +8,43 @@ export { ROLES };
 // Inline crayon-gouache sticker helper (export-safe via explicit width/height & sync decoding).
 const stk = (slug, size = 26, cls = '') => `<img class="c-stk ${cls}" src="img/stickers/${slug}.svg" width="${size}" height="${size}" alt="" decoding="sync">`;
 
+// Map chat/group emojis to custom crayon SVG stickers so zero raw emojis render on cards.
+const EMO_STK = {
+  '😂': 'chat-lol', '🤣': 'chat-lol', '😅': 'chat-lol', '🥲': 'chat-lol', '😆': 'chat-lol', '😁': 'chat-lol',
+  '💀': 'skull-lol', '☠️': 'skull-lol', '☠': 'skull-lol', '🤡': 'smug-cat',
+  '🙏': 'namaste-hands', '🙌': 'namaste-hands', '🤝': 'check-badge',
+  '😭': 'cry-tears', '😢': 'cry-tears', '🥺': 'cry-tears',
+  '❤️': 'heart-fire', '❤': 'heart-fire', '😍': 'heart-fire', '🥰': 'heart-fire', '💕': 'heart-fire', '💖': 'heart-fire', '😘': 'heart-fire',
+  '🔥': 'mirchi-flame', '💥': 'mirchi-flame', '🌶️': 'mirchi-flame',
+  '👍': 'hundred-pct', '👌': 'check-badge', '💯': 'hundred-pct', '💪': 'lightning-bolt', '👏': 'sparkles-burst',
+  '🎉': 'confetti-cone', '🥳': 'confetti-cone', '🎂': 'confetti-cone', '🎊': 'confetti-cone',
+  '🫠': 'sleepy-panda', '😴': 'sleepy-panda', '🥱': 'sleepy-panda', '😩': 'battery-low',
+  '👀': 'smug-cat', '🙃': 'smug-cat', '😎': 'cool-shades', '😏': 'smug-cat', '🤔': 'brain-idea',
+  '✨': 'sparkles-burst', '⭐': 'golden-star', '🌟': 'golden-star', '👑': 'meme-crown',
+  '☕': 'chai-kulhad', '🍵': 'chai-kulhad', '🍕': 'pizza-slice', '🍿': 'popcorn-tub',
+  '🏖️': 'beach-umbrella', '🏖': 'beach-umbrella', '🌞': 'beach-umbrella', '🌴': 'beach-umbrella',
+  '🛏️': 'night-owl', '🛏': 'night-owl', '🌙': 'night-owl', '🦉': 'night-owl',
+  '🏠': 'chai-kettle', '🏡': 'chai-kettle', '🌸': 'rainbow-arc',
+  '⚽': 'trophy-cup', '🏏': 'cricket-bat', '🎮': 'game-pad', '🚀': 'rocket-send',
+  '📸': 'camera-snap', '🎬': 'clapper-reel', '🎵': 'music-note', '🎶': 'music-note', '💬': 'chat-lol', '📅': 'alarm-clock',
+};
+const emoHtml = (e, size = 24, cls = '') => {
+  const clean = String(e || '').trim();
+  const slug = EMO_STK[clean] || EMO_STK[clean.replace(/\uFE0F/g, '')] || 'sparkles-burst';
+  return stk(slug, size, cls);
+};
+// Render group names with trailing/inline emoji turned into matching custom stickers.
+const EMO_RE = /(\p{Extended_Pictographic}\uFE0F?)/gu;
+const groupText = raw => String(raw || '').replace(EMO_RE, '').replace(/\s{2,}/g, ' ').trim() || String(raw || '');
+const groupHtml = (raw, size = 18) => {
+  const parts = String(raw || '').split(EMO_RE);
+  return parts.map(part => {
+    if (!part) return '';
+    if (/\p{Extended_Pictographic}/u.test(part)) return emoHtml(part, size, 'c-stk-inline');
+    return esc(part);
+  }).join('');
+};
+
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
 // Picks a roast line that stays the same for a given group, so cards don't change on every render.
@@ -64,7 +101,7 @@ export function buildCards(S, { group = 'Our group', blur = false, host = 'Bakai
   if (!S || !S.total) return [];
   const R = (key, name) => roast(S, group, key, name);
   const nm = p => p ? (blur ? [...p.d][0] + '•••' : p.d) : '';
-  const g = esc(group), L = esc(S.label), inYear = S.yearMode ? `in ${S.label}` : 'in this chat';
+  const g = groupHtml(group, 15), gt = esc(groupText(group)), L = esc(S.label), inYear = S.yearMode ? `in ${S.label}` : 'in this chat';
   const C = [];
   const add = (key, bg, fg, body) => C.push({ key, bg, fg, html:
     `<div class="card c-story" style="background:${bg};color:${fg}"><div class="c-bg-grid" aria-hidden="true"></div><div class="c-top"><span>${g}</span><span class="c-yr">${L}</span></div>${body.includes('~SP~') ? body.split('~SP~').join('<div class="c-sp"></div>') : body.includes('c-masc') ? body : body + '<div class="c-sp"></div>'}${foot(host)}</div>` });
@@ -78,7 +115,7 @@ export function buildCards(S, { group = 'Our group', blur = false, host = 'Bakai
   // Intro
   const busiestMonth = S.months.indexOf(Math.max(...S.months));
   const peakM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][busiestMonth] || '';
-  add('intro', '#ff4a1c', '#1a0b05', `<div class="c-pill-row"><div class="c-pill">EDITION ${L} · ${fmt(P.length)} CREW</div>${stk('trophy-cup', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${g}</div><div class="c-big" style="font-size:${bigSize(fmt(S.total))}px" data-count="${S.total}">${fmt(S.total)}</div><div class="c-line">messages ${inYear}, across ${fmt(S.days)} days${peakM ? ` · Peak: <b>${peakM}</b>` : ''}.</div>~SP~${cols(S.months, '#1a0b05', busiestMonth, '#fff4e0', 'JFMAMJJASOND'.split(''), 140)}<div class="c-roast">That's ${fmt(S.perDay)} a day. ${esc(R('intro'))}</div>`);
+  add('intro', '#ff4a1c', '#1a0b05', `<div class="c-pill-row"><div class="c-pill">EDITION ${L} · ${fmt(P.length)} CREW</div>${stk('trophy-cup', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${groupHtml(group, 22)}</div><div class="c-big" style="font-size:${bigSize(fmt(S.total))}px" data-count="${S.total}">${fmt(S.total)}</div><div class="c-line">messages ${inYear}, across ${fmt(S.days)} days${peakM ? ` · Peak: <b>${peakM}</b>` : ''}.</div>~SP~${cols(S.months, '#1a0b05', busiestMonth, '#fff4e0', 'JFMAMJJASOND'.split(''), 140)}<div class="c-roast">That's ${fmt(S.perDay)} a day. ${esc(R('intro'))}</div>`);
 
   // You
   const you = me && P.find(p => p.n === me);
@@ -107,7 +144,7 @@ export function buildCards(S, { group = 'Our group', blur = false, host = 'Bakai
   // Emoji
   if (S.emo.length) {
     const [e, c] = S.emo[0];
-    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill-row"><div class="c-pill">SIGNATURE REACTION</div>${stk('chat-lol', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-emo">${esc(e)}</div><div class="c-line">used ${fmt(c)} times. Runners-up: ${S.emo.slice(1, 4).map(x => esc(x[0])).join(' ')}</div><div class="c-roast" style="margin-top:8px">${esc(forDuo(S, [EMO_LINE[e] || '']).filter(Boolean)[0] || R('emoji'))}</div>~SP~<div class="c-pair c-box" style="border-color:#1d1805"><small>${S.people.length > 2 ? "Everyone's signature" : 'Signature emojis'}</small><div class="c-sig">${P.filter(p => p.sig).slice(0, 6).map(p => `<span>${esc(p.sig)} ${esc(nm(p))}</span>`).join('')}</div></div>`);
+    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill-row"><div class="c-pill">SIGNATURE REACTION</div>${stk('chat-lol', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-emo">${emoHtml(e, 118, 'c-emo-stk')}</div><div class="c-line">used ${fmt(c)} times. Runners-up: <span class="c-emo-run">${S.emo.slice(1, 4).map(x => emoHtml(x[0], 22)).join('')}</span></div><div class="c-roast" style="margin-top:8px">${esc(forDuo(S, [EMO_LINE[e] || '']).filter(Boolean)[0] || R('emoji'))}</div>~SP~<div class="c-pair c-box" style="border-color:#1d1805"><small>${S.people.length > 2 ? "Everyone's signature" : 'Signature emojis'}</small><div class="c-sig">${P.filter(p => p.sig).slice(0, 6).map(p => `<span class="c-sig-i">${emoHtml(p.sig, 20)} ${esc(nm(p))}</span>`).join('')}</div></div>`);
   } else {
     add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill-row"><div class="c-pill">TEXT PURISTS</div>${stk('smug-cat', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-big" style="font-size:56px">None.</div><div class="c-roast">${esc(R('noemoji'))}</div>`);
   }
@@ -188,7 +225,7 @@ export function buildReceipt(S, { group = 'Our group', blur = false, host = 'Bak
   const regNo = String((seed % 89) + 10);
   const html = `<div class="card receipt" style="background:#fbf8f0;color:#1b1a17">
     <div class="r-zig top" aria-hidden="true"></div>
-    <div class="r-head"><div class="r-store-row">${stk('till-receipt', 24)}<div class="r-store">BAKAITI SUPERMART</div></div><span>${S.people.length > 2 ? 'OFFICIAL GROUP TILL RECEIPT' : '2-PERSON CHAT RECEIPT'}</span><b>${esc(group)}</b></div>
+    <div class="r-head"><div class="r-store-row">${stk('till-receipt', 24)}<div class="r-store">BAKAITI SUPERMART</div></div><span>${S.people.length > 2 ? 'OFFICIAL GROUP TILL RECEIPT' : '2-PERSON CHAT RECEIPT'}</span><b>${groupHtml(group, 16)}</b></div>
     <div class="r-meta"><span>CHK #${esc(S.label.toUpperCase())}-${regNo}</span><span>TERM ${hourName(S.peak).replace(/\s+/g, '')}</span><span>${date}</span></div>
     <div class="r-cut"></div>
     <div class="r-cols"><span>QTY · ITEM</span><span>AMOUNT</span></div>
@@ -198,7 +235,7 @@ export function buildReceipt(S, { group = 'Our group', blur = false, host = 'Bak
     <div class="r-cut"></div>
     ${row('PEAK HOUR', hourName(S.peak))}
     ${row('3 AM TAX', fmt(night) + ' MSGS')}
-    ${S.emo.length ? row('TOP EMOJI', `${S.emo[0][0]} ×${fmt(S.emo[0][1])}`) : ''}
+    ${S.emo.length ? `<div class="r-row"><span>TOP EMOJI</span><i></i><span class="r-emo">${emoHtml(S.emo[0][0], 17)} ×${fmt(S.emo[0][1])}</span></div>` : ''}
     ${S.fast ? row('FASTEST', `${nm(S.fast)} ${replyTime(S, S.fast.avg)}`) : ''}
     ${S.ghost ? row(ROLES.ghost.t.toUpperCase(), nm(S.ghost)) : ''}
     ${S.phrase ? row('CATCHPHRASE', `"${S.phrase[0].slice(0, 14)}"`) : ''}
@@ -233,7 +270,7 @@ export function buildLabel(S, { group = 'Our group', blur = false, host = 'Bakai
     <div class="n-ribbon"><span class="n-rib-l">${stk('chai-biscuit', 18)}100% PURE BAKAITI</span><b>BATCH ${esc(S.label)}</b></div>
     <div class="n-box">
       <div class="n-title">${S.people.length > 2 ? 'Bakaiti Facts' : 'Chat Facts'}</div>
-      <div class="n-group">${esc(group)}</div>
+      <div class="n-group">${groupHtml(group, 17)}</div>
       <div class="n-sm">${S.people.length > 2 ? `${S.people.length} members per container` : '2 people per serving'}</div>
       <div class="n-row n-serv"><span>Serving size</span><b>1 year (${esc(S.label)})</b></div>
       <div class="n-rule xl"></div>
@@ -248,7 +285,7 @@ export function buildLabel(S, { group = 'Our group', blur = false, host = 'Bakai
       ${S.mediaKing ? line(`<i>${ROLES.media.t}: ${esc(nm(S.mediaKing))}</i>`, fmt(S.mediaKing.media), 'sub') : ''}
       ${line('<b>Deleted Evidence</b>', fmt(del))}
       ${line('<b>Avg Reply Time</b>', S.fast ? replyTime(S, S.people.filter(p => p.avg != null).reduce((a, p, _, arr) => a + p.avg / arr.length, 0)) : 'n/a')}
-      ${S.emo.length ? line('<b>Signature Emoji</b>', `${S.emo[0][0]} ×${fmt(S.emo[0][1])}`) : ''}
+      ${S.emo.length ? `<div class="n-row"><span><b>Signature Emoji</b></span><b class="n-emo">${emoHtml(S.emo[0][0], 17)} ×${fmt(S.emo[0][1])}</b></div>` : ''}
       <div class="n-rule l"></div>
       <div class="n-vits"><span>Inside Jokes <b>100%</b></span><span>Sleep <b>${Math.max(12, 100 - Math.round(night / S.total * 240))}%</b></span><span>Drama <b>${banterPct}%</b></span><span>Privacy <b>100%</b></span></div>
       <div class="n-note">* Daily values depend on group sleep schedules. Zero cloud additives.</div>
@@ -262,7 +299,7 @@ export function buildLabel(S, { group = 'Our group', blur = false, host = 'Bakai
 
 /* ---------- people: your card and player cards ---------- */
 const shell = (bg, fg, group, label, host, body, cls = '') =>
-  `<div class="card ${cls}" style="background:${bg};color:${fg}"><div class="c-top"><span>${esc(group)}</span><span>${esc(label)}</span></div>${body}${foot(host)}</div>`;
+  `<div class="card ${cls}" style="background:${bg};color:${fg}"><div class="c-top"><span class="c-top-g">${groupHtml(group, 15)}</span><span class="c-yr">${esc(label)}</span></div>${body}${foot(host)}</div>`;
 const nameOf = (p, blur) => p ? (blur ? [...p.d][0] + '•••' : p.d) : '';
 
 // What each role is known for, in one line.
@@ -291,14 +328,14 @@ const rarity = ovr => RARITY.find(r => ovr >= r[0]);
 function personal(S, p, { group, blur, host }) {
   const R = ROLES[p.role], n = nameOf(p, blur), title = R.t;
   const tiles = [
-    ['Messages', `#${p.rank} of ${S.people.length}`, fmt(p.c)],
-    ['Peak hour', hourName(p.hr), ''],
-    ['Your emoji', p.sig || 'None', ''],
-    ['Chat buddy', p.bestie ? nameOf(p.bestie, blur) : 'None', 'replies to them most'],
+    ['Messages', `#${p.rank} of ${S.people.length}`, fmt(p.c), ''],
+    ['Peak hour', hourName(p.hr), '', ''],
+    ['Your emoji', p.sig ? emoHtml(p.sig, 26) : 'None', '', 'raw'],
+    ['Chat buddy', p.bestie ? nameOf(p.bestie, blur) : 'None', 'replies to them most', ''],
   ];
   const html = shell(R.bg, R.fg, group, S.label, host, `<div class="c-pill">YOUR SPOTLIGHT</div><div class="c-k" style="margin-top:8px">${esc(n)}, you were</div><div class="c-big" style="font-size:${bigSize(title, 44)}px">${esc(title)}</div><div class="c-crown">${esc(R.s)}</div><div class="c-line">In the movie of this chat: <b>${esc(R.m)}</b></div>
     <div class="c-masc">${mascot(p.role, 148)}</div>
-    <div class="c-tiles" style="border-color:${R.fg}">${tiles.map(([k, v, sub]) => `<div class="c-tile"><small>${k}</small><b>${esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
+    <div class="c-tiles" style="border-color:${R.fg}">${tiles.map(([k, v, sub, raw]) => `<div class="c-tile"><small>${k}</small><b>${raw ? v : esc(v)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</div>`).join('')}</div>
     <div class="c-roast">${esc(roast(S, group, p.role, n))} <span style="opacity:.85">Superpower: ${esc(PRAISE[p.role])}</span></div>`);
   return { key: 'you', bg: R.bg, fg: R.fg, html };
 }
@@ -311,7 +348,7 @@ export function buildPlayers(S, { group = 'Our group', blur = false, host = 'Bak
   if (mine) list = [mine, ...list.filter(p => p !== mine)].slice(0, 12);
   return list.map((p, idx) => {
     const R = ROLES[p.role], [, rname, rcol] = rarity(p.ovr), n = nameOf(p, blur);
-    const facts = [['MSGS', fmt(p.c)], ['PEAK', hourName(p.hr)], ['EMOJI', p.sig || 'NONE']];
+    const facts = [['MSGS', fmt(p.c), ''], ['PEAK', hourName(p.hr), ''], ['EMOJI', p.sig ? emoHtml(p.sig, 22) : 'NONE', 'raw']];
     const html = shell('#16130d', '#ffffff', group, S.label, host, `
       <div class="pc" style="border-color:${rcol};background:${R.bg};color:${R.fg}">
         <div class="pc-sheen" aria-hidden="true"></div>
@@ -330,7 +367,7 @@ export function buildPlayers(S, { group = 'Our group', blur = false, host = 'Bak
         <div class="pc-move"><small>Special move</small>${esc(move(S, p))}</div>
         <div class="pc-quote">“${esc(roast(S, group, p.role, n))}”</div>
         <div class="pc-move"><small>Superpower</small>${esc(PRAISE[p.role])}</div>
-        <div class="pc-facts">${facts.map(([k, v]) => `<span><small>${k}</small>${esc(v)}</span>`).join('')}</div>
+        <div class="pc-facts">${facts.map(([k, v, raw]) => `<span><small>${k}</small>${raw ? v : esc(v)}</span>`).join('')}</div>
       </div>`, 'pcard');
     return { key: `player-${p.rank}`, bg: '#16130d', fg: '#ffffff', html };
   });
@@ -378,7 +415,7 @@ export function buildReport(S, { group = 'Our group', blur = false, host = 'Baka
     <div class="rp-head"><div class="rp-crest">${stk('gold-medal', 38)}</div>
       <div class="rp-title-wrap"><b>BAKAITI ACADEMY</b><span>Official Annual Transcript · ${esc(S.label)}</span></div>
       <div class="rp-gpa"><small>GPA</small><b>${gpa}</b></div></div>
-    <div class="rp-meta"><span>Class: <b>${esc(group)}</b></span><span>Days active: <b>${fmt(S.days)}</b></span><span>Status: <b>PASS</b></span></div>
+    <div class="rp-meta"><span>Class: <b>${groupHtml(group, 14)}</b></span><span>Days active: <b>${fmt(S.days)}</b></span><span>Status: <b>PASS</b></span></div>
     <div class="rp-t"><div class="rp-r rp-h"><span>Student</span>${subjects.map(([n]) => `<b>${n}</b>`).join('')}</div>${rows}</div>
     ${S.people.length > kids.length ? `<div class="rp-more">+${S.people.length - kids.length} more students, quietly present</div>` : ''}
     <div class="rp-rem"><small>Class teacher's remarks</small>${rem.map(r => `<p>${esc(r)}</p>`).join('')}</div>
@@ -441,7 +478,7 @@ export function buildNews(S, { group = 'Our group', blur = false, host = 'Bakait
   const html = `<div class="card news" style="background:#f3ede0;color:#17140f">
     <div class="nw-vol"><span>VOL. ${esc(S.label)} · EDITION #${S.people.length}</span><span>${dateStr}</span><span>PRICE: FREE</span></div>
     <div class="nw-mast">THE DAILY BAKAITI</div>
-    <div class="nw-break"><b>BREAKING</b><span>${esc(group.toUpperCase())}</span>${stk('camera-snap', 18, 'nw-stk')}</div>
+    <div class="nw-break"><b>BREAKING</b><span>${esc(groupText(group).toUpperCase())}</span>${stk('camera-snap', 18, 'nw-stk')}</div>
     <div class="nw-hl" style="font-size:${[...hl].length > 42 ? 20 : 23}px">${esc(hl)}</div>
     <div class="nw-deck">${esc(deck)}</div>
     <div class="nw-cols">
@@ -456,7 +493,7 @@ export function buildNews(S, { group = 'Our group', blur = false, host = 'Bakait
         ${S.ghost ? `<p><b>RARE SIGHTING:</b> ${esc(nm(S.ghost))} (${ROLES.ghost.t}) dropped ${fmt(S.ghost.c)} texts.</p>` : ''}
       </div>
     </div>
-    <div class="nw-quote"><small>QUOTE OF THE YEAR</small><b>${quote}</b><span>— Logged ${S.phrase ? fmt(S.phrase[1]) + ' times' : fmt(S.days) + ' days strong'} · ${S.emo.length ? 'Top reaction: ' + esc(S.emo[0][0]) : 'Pure text energy'}</span></div>
+    <div class="nw-quote"><small>QUOTE OF THE YEAR</small><b>${quote}</b><span class="nw-qmeta">— Logged ${S.phrase ? fmt(S.phrase[1]) + ' times' : fmt(S.days) + ' days strong'} · ${S.emo.length ? 'Top reaction: ' + emoHtml(S.emo[0][0], 17) : 'Pure text energy'}</span></div>
     <div class="c-sp"></div>
     <div class="nw-strip"><span>WEATHER: 100% CHANCE OF MEMES</span><span>CREW: ${fmt(S.people.length)}</span></div>
     ${foot(host).replace('c-foot', 'c-foot nw-foot')}
@@ -498,7 +535,7 @@ export function buildMixtape(S, { group = 'Our group', blur = false, host = 'Bak
     <div class="c-sp"></div>
     <div class="mx-bar">
       <div class="mx-prog"><span style="width:62%;background:${ac}"></span><i style="background:${ac}"></i></div>
-      <div class="mx-times"><span>02:14</span><span>${S.emo.length ? esc(S.emo[0][0]) + ' ON REPEAT' : 'HI-FI LOCAL AUDIO'}</span><span>04:20</span></div>
+      <div class="mx-times"><span>02:14</span><span class="mx-rep">${S.emo.length ? emoHtml(S.emo[0][0], 16) + ' ON REPEAT' : 'HI-FI LOCAL AUDIO'}</span><span>04:20</span></div>
     </div>
     ${foot(host).replace('c-foot', 'c-foot mx-foot')}
   </div>`;
@@ -528,7 +565,7 @@ export function buildBoarding(S, { group = 'Our group', blur = false, host = 'Ba
       <div class="bp-arc"><span class="bp-dash"></span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="currentColor"/></svg><span class="bp-dash"></span></div>
       <div class="bp-port right"><b>${esc(S.yearMode ? String(S.year) : 'NOW')}</b><small>${fmt(S.days)} DAYS</small></div>
     </div>
-    <div class="bp-crew"><small>GROUP / CABIN</small><div class="bp-gname" ${named(group, 22, { width: 295, min: 15, spacing: -.02, family: 'Unbounded' })}</div></div>
+    <div class="bp-crew"><small>GROUP / CABIN</small><div class="bp-gname" ${named(groupText(group), 22, { width: 295, min: 15, spacing: -.02, family: 'Unbounded' })}</div></div>
     <div class="bp-grid">
       <div><small>${mine ? 'PASSENGER' : 'CAPTAIN'}</small><b>${esc(nm(hero))}</b></div>
       <div><small>GATE / PEAK</small><b>${hourName(S.peak).toUpperCase()}</b></div>

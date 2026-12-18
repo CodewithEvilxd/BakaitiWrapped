@@ -192,30 +192,23 @@ function layer(name) {
     border: '0',
     padding: '0',
     background: 'transparent',
-    mixBlendMode: name === 'wash' ? 'difference' : 'normal',
+    mixBlendMode: 'normal',
   })
   return canvas
 }
 
-// Keep artwork in its original colors. Measure visible rectangles once per sweep.
+// Paint the actual target theme surface cleanly (no difference/invert blue flash or tearing).
 function makeWash(canvas, spreading, w, h) {
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })
+  const ctx = canvas.getContext('2d')
   if (!ctx) return null
   ctx.scale(canvas.width / w, canvas.height / h)
-  const holes = []
-  for (const el of document.querySelectorAll('img,video,canvas,[data-symbiote-ignore]')) {
-    const r = el.getBoundingClientRect()
-    if (r.bottom <= 0 || r.top >= h || r.right <= 0 || r.left >= w) continue
-    holes.push([r.left, r.top, r.width, r.height])
-  }
   return (boundary) => {
     ctx.clearRect(0, 0, w, h)
     ctx.save()
     if (!spreading) boundary.rect(0, 0, w, h)
-    ctx.clip(boundary, 'evenodd')
-    ctx.fillStyle = spreading ? '#f5f5f5' : '#ffffff'
+    ctx.clip(boundary, spreading ? 'nonzero' : 'evenodd')
+    ctx.fillStyle = spreading ? '#000000' : '#fdfbf2'
     ctx.fillRect(0, 0, w, h)
-    for (const hole of holes) ctx.clearRect(...hole)
     ctx.restore()
   }
 }

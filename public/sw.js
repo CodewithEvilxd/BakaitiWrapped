@@ -1,6 +1,6 @@
 // BakaitiWrapped service worker: offline support and the Android share target.
 // Bump VERSION on every deploy that changes files (npm run release does it for you).
-const VERSION = 'bakaitiwrapped-202612182116';
+const VERSION = 'bakaitiwrapped-202612182126';
 const SHELL = [
   './', 'index.html', 'privacy.html', 'terms.html', '404.html', 'manifest.webmanifest',
   'css/site.css',
