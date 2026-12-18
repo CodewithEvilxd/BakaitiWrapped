@@ -414,7 +414,7 @@ const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platfor
 tab(isAndroid ? 'and' : isIOS ? 'ios' : matchMedia('(pointer: fine)').matches ? 'pc' : 'ios');
 
 // Opened inside Instagram's or Facebook's own browser (the usual way in, from a bio link or a Reel):
-// it can't install Chat Awards and may not save the video, so point to the phone's own browser. Read
+// it can't install BakaitiWrapped and may not save the video, so point to the phone's own browser. Read
 // from the browser's own name on the device; nothing is sent.
 // An Android link that opens this page in another browser: the given app, or the default one.
 const intentTo = pkg => `intent://${location.host}${location.pathname}${location.search}#Intent;scheme=https;${pkg ? `package=${pkg};` : ''}S.browser_fallback_url=${encodeURIComponent(location.href)};end`;
@@ -445,7 +445,7 @@ if (inApp) {
 }
 
 let installEvt = null;
-// Android only: once installed, WhatsApp's share menu lists Chat Awards, so the file step goes away. iPhone gains nothing from it.
+// Android only: once installed, WhatsApp's share menu lists BakaitiWrapped, so the file step goes away. iPhone gains nothing from it.
 const installed = matchMedia('(display-mode: standalone)').matches;
 // Already on the home screen: step 1 of the Android steps (installing it) is done.
 if (installed) { $('and-add').hidden = true; $('and-alt').hidden = true; }

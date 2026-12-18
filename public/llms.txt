@@ -34,8 +34,9 @@ Built by codewithevilxd (https://github.com/codewithevilxd).
   likely to", and a group verdict.
 - A trading-style player card for every member, with six stats, a rating, a
   rarity, a special move and a superpower.
-- The year as a movie poster, a school report card, a shop receipt or a
-  nutrition label.
+- The year as a movie poster, a school report card, a shop receipt, a nutrition
+  label, a tabloid front page (The Daily Bakaiti), a collector mixtape LP, or a
+  first-class boarding pass (Bakaiti Airways).
 - A 720x1280 H.264 MP4 with music generated in the browser, encoded on the
   device with WebCodecs (MediaRecorder where WebCodecs is missing). The music
   comes in four styles (party beat, dhol, arcade, comedy), picked to suit the chat.

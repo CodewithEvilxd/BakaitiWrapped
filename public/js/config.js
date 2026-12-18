@@ -1,4 +1,4 @@
-// Site settings. Change them with: npm run configure (see tools/configure.mjs)
+// Site settings. Change them with: npm run configure (see dev/tools/configure.mjs)
 export const SITE = {
   name: 'BakaitiWrapped',
   url: 'https://bakaitiwrapped.lol',

@@ -94,7 +94,6 @@ BakaitiWrapped/
 │   └── _middleware.js        # Regional OpenGraph HTML edge injection
 │
 ├── dev/                      # Everything for development, QA & asset pipelines
-│   ├── docs/media/           # README screenshots & banner assets
 │   ├── tests/                # 14 unit test suites + Playwright E2E + journeys
 │   └── tools/                # Local dev server, release check, asset & sticker builders
 │
