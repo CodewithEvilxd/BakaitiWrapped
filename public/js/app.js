@@ -9,6 +9,7 @@ import { chatFromZip, cardToBlob, zipFiles, canShareFiles, shareFiles, saveFile,
 import { canVideo, likelyMp4 } from './video.js';
 import { VIDEO_CARDS } from './highlights.js';
 import { PLACES, VIEW, ICONS, placeGroup, pinCards } from './places.js';
+import { symbiote } from './symbiote.js';
 
 const $ = id => document.getElementById(id);
 const YEAR = new Date().getFullYear();
@@ -788,20 +789,27 @@ burger?.addEventListener('click', () => setDrawer(drawer.hidden));
 drawer?.addEventListener('click', e => { if (e.target.closest('a')) setDrawer(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && drawer && !drawer.hidden) setDrawer(false); });
 
-const applyTheme = dark => {
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+// Venom-inspired Symbiote dark mode toggle (true black #000000 OLED theme)
+const syncThemeIcons = dark => {
   ['theme-toggle', 'theme-toggle-m'].forEach(id => {
     const b = $(id); if (!b) return;
     b.setAttribute('aria-pressed', String(dark));
     const m = b.querySelector('.i-moon'); const s = b.querySelector('.i-sun');
     if (m) m.hidden = dark; if (s) s.hidden = !dark;
   });
-  try { localStorage.setItem('bw-theme', dark ? 'dark' : 'light'); } catch {}
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#000000' : '#ffd84d');
 };
 let savedTheme = '';
 try { savedTheme = localStorage.getItem('bw-theme') || ''; } catch {}
-applyTheme(savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches);
-['theme-toggle', 'theme-toggle-m'].forEach(id => $(id)?.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme !== 'dark')));
+const startDark = savedTheme ? savedTheme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+document.documentElement.dataset.theme = startDark ? 'dark' : 'light';
+syncThemeIcons(startDark);
+const themeBtns = ['theme-toggle', 'theme-toggle-m'].map(id => $(id)).filter(Boolean);
+themeBtns.forEach(btn => symbiote(btn, { storageKey: 'bw-theme', duration: 1100 }));
+new MutationObserver(() => syncThemeIcons(document.documentElement.dataset.theme === 'dark'))
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+themeBtns.forEach(btn => btn.addEventListener('click', () => syncThemeIcons(btn.getAttribute('aria-pressed') === 'true')));
 
 const dock = $('dock');
 const seen = new Set();
