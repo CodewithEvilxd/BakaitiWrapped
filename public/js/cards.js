@@ -1,9 +1,12 @@
 // Builds the story cards (360x640 HTML, hex colours only so the image export can read them).
 import { fmt, dkey, dur, replyTime, hourName, dayName, WEEKDAYS } from './analyze.js';
 import { ROASTS, ROLE_ROASTS, PRAISE, LIKELY, YOUNG, GROWN } from './roasts.js';
-import { mascot, ROLES } from './mascots.js';
+import { mascot, roleSticker, ROLES } from './mascots.js';
 import { SITE } from './config.js';
 export { ROLES };
+
+// Inline crayon-gouache sticker helper (export-safe via explicit width/height & sync decoding).
+const stk = (slug, size = 26, cls = '') => `<img class="c-stk ${cls}" src="img/stickers/${slug}.svg" width="${size}" height="${size}" alt="" decoding="sync">`;
 
 export const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const hash = s => { let h = 7; for (const c of s) h = (h * 31 + c.codePointAt(0)) >>> 0; return h; };
@@ -75,48 +78,48 @@ export function buildCards(S, { group = 'Our group', blur = false, host = 'Bakai
   // Intro
   const busiestMonth = S.months.indexOf(Math.max(...S.months));
   const peakM = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][busiestMonth] || '';
-  add('intro', '#ff4a1c', '#1a0b05', `<div class="c-pill">EDITION ${L} · ${fmt(P.length)} CREW</div><div class="c-k" style="margin-top:10px">${g}</div><div class="c-big" style="font-size:${bigSize(fmt(S.total))}px" data-count="${S.total}">${fmt(S.total)}</div><div class="c-line">messages ${inYear}, across ${fmt(S.days)} days${peakM ? ` · Peak: <b>${peakM}</b>` : ''}.</div>~SP~${cols(S.months, '#1a0b05', busiestMonth, '#fff4e0', 'JFMAMJJASOND'.split(''), 140)}<div class="c-roast">That's ${fmt(S.perDay)} a day. ${esc(R('intro'))}</div>`);
+  add('intro', '#ff4a1c', '#1a0b05', `<div class="c-pill-row"><div class="c-pill">EDITION ${L} · ${fmt(P.length)} CREW</div>${stk('trophy-cup', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${g}</div><div class="c-big" style="font-size:${bigSize(fmt(S.total))}px" data-count="${S.total}">${fmt(S.total)}</div><div class="c-line">messages ${inYear}, across ${fmt(S.days)} days${peakM ? ` · Peak: <b>${peakM}</b>` : ''}.</div>~SP~${cols(S.months, '#1a0b05', busiestMonth, '#fff4e0', 'JFMAMJJASOND'.split(''), 140)}<div class="c-roast">That's ${fmt(S.perDay)} a day. ${esc(R('intro'))}</div>`);
 
   // You
   const you = me && P.find(p => p.n === me);
   if (you) C.push(personal(S, you, { group, blur, host }));
 
   // Talker
-  add('talker', '#2340ff', '#ffffff', `<div class="c-pill dark">#1 LEADERBOARD</div><div class="c-k" style="margin-top:10px">${ROLES.talker.t}</div><div class="c-big" ${named(tn)}</div><div class="c-line">sent ${Math.round(S.talkerShare * 100)}% of everything: ${num(T.c)} messages.</div>~SP~${rows(P.slice(0, 6).map(p => [nm(p), p.c / T.c * 100, Math.round(p.c / S.total * 100) + '%']), '#ffffff', 'rgba(255,255,255,.22)')}<div class="c-roast">${esc(R('talker', tn))}</div>`);
+  add('talker', '#2340ff', '#ffffff', `<div class="c-pill-row"><div class="c-pill dark">#1 LEADERBOARD</div>${stk('megaphone-banter', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${ROLES.talker.t}</div><div class="c-big" ${named(tn)}</div><div class="c-line">sent ${Math.round(S.talkerShare * 100)}% of everything: ${num(T.c)} messages.</div>~SP~${rows(P.slice(0, 6).map(p => [nm(p), p.c / T.c * 100, Math.round(p.c / S.total * 100) + '%']), '#ffffff', 'rgba(255,255,255,.22)')}<div class="c-roast">${esc(R('talker', tn))}</div>`);
 
   // Ghost
   if (S.ghost) {
     const gn = nm(S.ghost), ratio = Math.round(T.c / S.ghost.c);
-    add('ghost', '#16130d', '#f6f0dc', `<div class="c-pill gold">RARE DROP</div><div class="c-k" style="margin-top:10px">${P.length > 2 ? ROLES.ghost.t : 'The quieter one'}</div><div class="c-big" ${named(gn)}</div><div class="c-line">${num(S.ghost.c)} message${S.ghost.c === 1 ? '' : 's'} ${inYear}.</div><div class="c-masc">${mascot('ghost', 142)}</div><div class="c-pair c-box" style="border-color:#ffe14d"><small>${esc(tn)} needed</small><div class="c-mid" style="color:#ffe14d;margin-top:0">${fmt(ratio)} messages to say as much</div></div><div class="c-roast">${esc(R('ghost', gn))}</div>`);
+    add('ghost', '#16130d', '#f6f0dc', `<div class="c-pill-row"><div class="c-pill gold">RARE DROP</div>${stk('seen-ghost', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${P.length > 2 ? ROLES.ghost.t : 'The quieter one'}</div><div class="c-big" ${named(gn)}</div><div class="c-line">${num(S.ghost.c)} message${S.ghost.c === 1 ? '' : 's'} ${inYear}.</div><div class="c-masc">${mascot('ghost', 140)}</div><div class="c-pair c-box" style="border-color:#ffe14d"><small>${esc(tn)} needed</small><div class="c-mid" style="color:#ffe14d;margin-top:0">${fmt(ratio)} messages to say as much</div></div><div class="c-roast">${esc(R('ghost', gn))}</div>`);
   }
 
   // Peak hour
   const ow = S.owl, pk = hourName(S.peak);
-  add('night', '#10163a', '#f4f2ff', `<div class="c-pill dark">24H CLOCK</div><div class="c-k" style="margin-top:10px">Peak hour</div><div class="c-big" style="font-size:${bigSize(pk)}px">${pk}</div><div class="c-line">is when this chat is loudest.</div>~SP~${cols(S.hours, '#f4f2ff', S.peak, '#ffd23f', ['12a', '6a', '12p', '6p'], 156)}${ow ? `<div class="c-pair c-box" style="border-color:#ffd23f"><small>${ROLES.owl.t}</small><div class="c-mid" style="margin-top:0;font-size:22px">${esc(nm(ow))}: ${Math.round(ow.night / ow.c * 100)}% after midnight</div></div>` : ''}<div class="c-roast">${esc(R(S.peak < 5 || S.peak >= 22 ? 'night' : S.peak < 12 ? 'morning' : S.peak < 18 ? 'afternoon' : 'evening'))}</div>`);
+  add('night', '#10163a', '#f4f2ff', `<div class="c-pill-row"><div class="c-pill dark">24H CLOCK</div>${stk('night-owl', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Peak hour</div><div class="c-big" style="font-size:${bigSize(pk)}px">${pk}</div><div class="c-line">is when this chat is loudest.</div>~SP~${cols(S.hours, '#f4f2ff', S.peak, '#ffd23f', ['12a', '6a', '12p', '6p'], 156)}${ow ? `<div class="c-pair c-box" style="border-color:#ffd23f"><small>${ROLES.owl.t}</small><div class="c-mid" style="margin-top:0;font-size:22px">${esc(nm(ow))}: ${Math.round(ow.night / ow.c * 100)}% after midnight</div></div>` : ''}<div class="c-roast">${esc(R(S.peak < 5 || S.peak >= 22 ? 'night' : S.peak < 12 ? 'morning' : S.peak < 18 ? 'afternoon' : 'evening'))}</div>`);
 
   // Reply speed
   if (S.fast) {
     const f = replyTime(S, S.fast.avg);
     const s = S.slow && replyTime(S, S.slow.avg);
-    add('speed', '#00c2d1', '#062a2e', `<div class="c-pill">RESPONSE SPEED</div><div class="c-k" style="margin-top:10px">Reply speed</div><div class="c-pair c-box" style="border-color:#062a2e;margin-top:14px"><small>Fastest average reply</small><div class="c-mid" ${named(nm(S.fast), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-big" style="font-size:${bigSize(f, 52)}px;margin-top:4px">${f}</div><small>${esc(R('fast'))}</small></div>~SP~${S.slow ? `<div class="c-pair c-box" style="border-color:#062a2e"><small>Slowest average reply</small><div class="c-mid" ${named(nm(S.slow), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-big" style="font-size:${bigSize(s, 42)}px;margin-top:4px">${s}</div><small>${esc(R('slow'))}</small></div>` : ''}`);
+    add('speed', '#00c2d1', '#062a2e', `<div class="c-pill-row"><div class="c-pill">RESPONSE SPEED</div>${stk('rocket-send', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Reply speed</div><div class="c-pair c-box" style="border-color:#062a2e;margin-top:14px"><small>Fastest average reply</small><div class="c-mid" ${named(nm(S.fast), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-big" style="font-size:${bigSize(f, 52)}px;margin-top:4px">${f}</div><small>${esc(R('fast'))}</small></div>~SP~${S.slow ? `<div class="c-pair c-box" style="border-color:#062a2e"><small>Slowest average reply</small><div class="c-mid" ${named(nm(S.slow), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-big" style="font-size:${bigSize(s, 42)}px;margin-top:4px">${s}</div><small>${esc(R('slow'))}</small></div>` : ''}`);
   }
 
   // Emoji
   if (S.emo.length) {
     const [e, c] = S.emo[0];
-    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill">SIGNATURE REACTION</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-emo">${esc(e)}</div><div class="c-line">used ${fmt(c)} times. Runners-up: ${S.emo.slice(1, 4).map(x => esc(x[0])).join(' ')}</div><div class="c-roast" style="margin-top:8px">${esc(forDuo(S, [EMO_LINE[e] || '']).filter(Boolean)[0] || R('emoji'))}</div>~SP~<div class="c-pair c-box" style="border-color:#1d1805"><small>${S.people.length > 2 ? "Everyone's signature" : 'Signature emojis'}</small><div class="c-sig">${P.filter(p => p.sig).slice(0, 6).map(p => `<span>${esc(p.sig)} ${esc(nm(p))}</span>`).join('')}</div></div>`);
+    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill-row"><div class="c-pill">SIGNATURE REACTION</div>${stk('chat-lol', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-emo">${esc(e)}</div><div class="c-line">used ${fmt(c)} times. Runners-up: ${S.emo.slice(1, 4).map(x => esc(x[0])).join(' ')}</div><div class="c-roast" style="margin-top:8px">${esc(forDuo(S, [EMO_LINE[e] || '']).filter(Boolean)[0] || R('emoji'))}</div>~SP~<div class="c-pair c-box" style="border-color:#1d1805"><small>${S.people.length > 2 ? "Everyone's signature" : 'Signature emojis'}</small><div class="c-sig">${P.filter(p => p.sig).slice(0, 6).map(p => `<span>${esc(p.sig)} ${esc(nm(p))}</span>`).join('')}</div></div>`);
   } else {
-    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill">TEXT PURISTS</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-big" style="font-size:56px">None.</div><div class="c-roast">${esc(R('noemoji'))}</div>`);
+    add('emoji', '#ffd23f', '#1d1805', `<div class="c-pill-row"><div class="c-pill">TEXT PURISTS</div>${stk('smug-cat', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Emoji of the year</div><div class="c-big" style="font-size:56px">None.</div><div class="c-roast">${esc(R('noemoji'))}</div>`);
   }
 
   // Catchphrase and words
   if (S.phrase || S.words.length) {
-    add('words', '#ff6fb5', '#2a0718', `<div class="c-pill">CHAT DICTIONARY</div><div class="c-k" style="margin-top:10px">Said it a lot</div>${S.phrase ? `<div class="c-mid" style="font-size:${[...S.phrase[0]].length > 14 ? 25 : 32}px">“${esc(S.phrase[0])}”</div><div class="c-line">sent ${fmt(S.phrase[1])} times, word for word.</div>` : ''}~SP~<div class="c-pair c-box" style="border-color:#2a0718"><small>Top words</small><div class="c-chips">${S.words.map(([w]) => `<span>${esc(w)}</span>`).join('')}</div></div><div class="c-roast">${esc(R('words'))}</div>`);
+    add('words', '#ff6fb5', '#2a0718', `<div class="c-pill-row"><div class="c-pill">CHAT DICTIONARY</div>${stk('sparkles-burst', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Said it a lot</div>${S.phrase ? `<div class="c-mid" style="font-size:${[...S.phrase[0]].length > 14 ? 25 : 32}px">“${esc(S.phrase[0])}”</div><div class="c-line">sent ${fmt(S.phrase[1])} times, word for word.</div>` : ''}~SP~<div class="c-pair c-box" style="border-color:#2a0718"><small>Top words</small><div class="c-chips">${S.words.map(([w]) => `<span>${esc(w)}</span>`).join('')}</div></div><div class="c-roast">${esc(R('words'))}</div>`);
   }
 
   // Revival
   const st = S.starter, sn = nm(st);
-  add('revival', '#ff9f1c', '#2a1600', `<div class="c-pill">FIRST MOVER</div><div class="c-k" style="margin-top:10px">${ROLES.starter.t}</div><div class="c-big" ${named(sn)}</div><div class="c-line">brought the chat back after 6+ hours of silence <b>${num(st.start)} times</b>.</div>~SP~${rows([...P].sort((a, b) => b.start - a.start).slice(0, 5).map(p => [nm(p), p.start / st.start * 100, fmt(p.start)]), '#2a1600', 'rgba(42,22,0,.15)')}<div class="c-roast">${esc(R('revival'))}</div>`);
+  add('revival', '#ff9f1c', '#2a1600', `<div class="c-pill-row"><div class="c-pill">FIRST MOVER</div>${stk('lightning-bolt', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${ROLES.starter.t}</div><div class="c-big" ${named(sn)}</div><div class="c-line">brought the chat back after 6+ hours of silence <b>${num(st.start)} times</b>.</div>~SP~${rows([...P].sort((a, b) => b.start - a.start).slice(0, 5).map(p => [nm(p), p.start / st.start * 100, fmt(p.start)]), '#2a1600', 'rgba(42,22,0,.15)')}<div class="c-roast">${esc(R('revival'))}</div>`);
 
   // Biggest day + year heatmap + weekdays
   const endD = S.yearMode ? new Date(S.year, 11, 31) : new Date(S.lastT);
@@ -130,23 +133,23 @@ export function buildCards(S, { group = 'Our group', blur = false, host = 'Bakai
     cells += `<i style="background:${out ? 'transparent' : c ? `rgba(255,74,28,${(.22 + .78 * Math.sqrt(c / mx)).toFixed(2)})` : 'rgba(22,19,13,.08)'}"></i>`;
   }
   const bd = dayName(S.bigDay.k, !S.yearMode);
-  add('bigday', '#fffaf0', '#16130d', `<div class="c-pill">PEAK CHAOS</div><div class="c-k" style="margin-top:10px">Biggest day</div><div class="c-big" style="font-size:${bigSize(bd, 74)}px;color:#ff4a1c">${bd}</div><div class="c-line">${num(S.bigDay.c)} messages in one day. ${esc(R('bigday'))}</div><div class="c-hm">${cells}</div>~SP~<div class="c-pair c-box" style="border-color:#16130d"><small>Longest streak</small><div class="c-mid" style="margin-top:0;font-size:25px">${fmt(S.streak)} days in a row</div></div><div class="c-pair c-box" style="border-color:#16130d"><small>Loudest weekday: ${WEEKDAYS[S.loudDay]}</small>${cols(S.wd, '#16130d', S.loudDay, '#ff4a1c', ['M', 'T', 'W', 'T', 'F', 'S', 'S'], 60)}</div>`);
+  add('bigday', '#fffaf0', '#16130d', `<div class="c-pill-row"><div class="c-pill">PEAK CHAOS</div>${stk('mirchi-flame', 32, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Biggest day</div><div class="c-big" style="font-size:${bigSize(bd, 74)}px;color:#ff4a1c">${bd}</div><div class="c-line">${num(S.bigDay.c)} messages in one day. ${esc(R('bigday'))}</div><div class="c-hm">${cells}</div>~SP~<div class="c-pair c-box" style="border-color:#16130d"><small>Longest streak</small><div class="c-mid" style="margin-top:0;font-size:25px">${fmt(S.streak)} days in a row</div></div><div class="c-pair c-box" style="border-color:#16130d"><small>Loudest weekday: ${WEEKDAYS[S.loudDay]}</small>${cols(S.wd, '#16130d', S.loudDay, '#ff4a1c', ['M', 'T', 'W', 'T', 'F', 'S', 'S'], 60)}</div>`);
 
   // Evidence
-  add('evidence', '#d7263d', '#ffffff', `<div class="c-pill dark">CHAT ARCHIVES</div><div class="c-k" style="margin-top:10px">Behind the scenes</div>${S.mediaKing ? `<div class="c-pair c-box" style="border-color:#ffffff;margin-top:14px"><small>${ROLES.media.t}</small><div class="c-mid" ${named(nm(S.mediaKing), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-line" style="margin-top:4px">${num(S.mediaKing.media)} photos, videos and stickers. ${esc(R('media'))}</div></div>` : ''}~SP~<div class="c-pair c-box" style="border-color:#ffffff"><small>${ROLES.deleter.t}</small>${S.deleter ? `<div class="c-mid" ${named(nm(S.deleter), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-line" style="margin-top:4px">${num(S.deleter.del)} deleted messages. ${esc(R('deleted'))}</div>` : `<div class="c-mid" style="margin-top:0">Nobody</div><div class="c-line" style="margin-top:4px">${esc(R('clean'))}</div>`}</div>`);
+  add('evidence', '#d7263d', '#ffffff', `<div class="c-pill-row"><div class="c-pill dark">CHAT ARCHIVES</div>${stk('camera-snap', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Behind the scenes</div>${S.mediaKing ? `<div class="c-pair c-box" style="border-color:#ffffff;margin-top:14px"><small>${ROLES.media.t}</small><div class="c-mid" ${named(nm(S.mediaKing), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-line" style="margin-top:4px">${num(S.mediaKing.media)} photos, videos and stickers. ${esc(R('media'))}</div></div>` : ''}~SP~<div class="c-pair c-box" style="border-color:#ffffff"><small>${ROLES.deleter.t}</small>${S.deleter ? `<div class="c-mid" ${named(nm(S.deleter), 30, { spacing: -.02, min: 20 }, "margin-top:0;")}</div><div class="c-line" style="margin-top:4px">${num(S.deleter.del)} deleted messages. ${esc(R('deleted'))}</div>` : `<div class="c-mid" style="margin-top:0">Nobody</div><div class="c-line" style="margin-top:4px">${esc(R('clean'))}</div>`}</div>`);
 
   // Personality
   const cast = P.slice(0, 6);
-  add('persona', '#c6f432', '#142000', `<div class="c-pill">VIBE CHECK</div><div class="c-k" style="margin-top:10px">${S.people.length > 2 ? 'Your group is' : 'You two are'}</div><div class="c-mid" style="font-size:${S.persona.length > 52 ? 25 : 29}px;margin-top:12px">${esc(S.persona)}</div>~SP~<div class="c-cast">${cast.map(p => `<div>${mascot(p.role, 54)}<b>${esc(nm(p))}</b><span>${esc(ROLES[p.role].t.replace(/^The /, ''))}</span></div>`).join('')}</div><div class="c-chips" style="margin-top:14px">${S.traits.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
+  add('persona', '#c6f432', '#142000', `<div class="c-pill-row"><div class="c-pill">VIBE CHECK</div>${stk('disco-saturn', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">${S.people.length > 2 ? 'Your group is' : 'You two are'}</div><div class="c-mid" style="font-size:${S.persona.length > 52 ? 25 : 29}px;margin-top:12px">${esc(S.persona)}</div>~SP~<div class="c-cast">${cast.map(p => `<div>${mascot(p.role, 52)}<b>${esc(nm(p))}</b><span>${esc(ROLES[p.role].t.replace(/^The /, ''))}</span></div>`).join('')}</div><div class="c-chips" style="margin-top:14px">${S.traits.slice(0, 3).map(t => `<span>${esc(t)}</span>`).join('')}</div>`);
 
   // Most likely to…
   const likely = P.slice(0, 6);
-  add('likely', '#2340ff', '#ffffff', `<div class="c-pill dark">CHAT PREDICTIONS</div><div class="c-k" style="margin-top:10px">Most likely to…</div>~SP~<div class="c-likely">${likely.map(p => `<div>${mascot(p.role, 46)}<p><b>${esc(nm(p))}</b>${esc(LIKELY[p.role])}</p></div>`).join('')}</div>~SP~`);
+  add('likely', '#2340ff', '#ffffff', `<div class="c-pill-row"><div class="c-pill dark">CHAT PREDICTIONS</div>${stk('brain-idea', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">Most likely to…</div>~SP~<div class="c-likely">${likely.map(p => `<div>${mascot(p.role, 46)}<p><b>${esc(nm(p))}</b>${esc(LIKELY[p.role])}</p></div>`).join('')}</div>~SP~`);
 
   // Awards
   // Titles come from ROLES so this card can never drift from the rest of the site.
   const aw = [['talker', T], ['ghost', S.ghost], ['owl', ow], ['fast', S.fast], ['starter', st], ['media', S.mediaKing], ['deleter', S.deleter]].filter(a => a[1]);
-  add('awards', '#16130d', '#ffffff', `<div class="c-pill gold">FINAL CEREMONY</div><div class="c-k" style="margin-top:10px">The awards</div><div class="c-aw">${aw.map(([k, p]) => `<div style="border-color:rgba(255,255,255,.22)"><span>${ROLES[k].e} ${ROLES[k].t}</span><b>${esc(nm(p))}</b></div>`).join('')}</div>~SP~<div class="c-mid" style="font-size:21px;margin-top:16px;color:#ffe14d">Make one for your group at ${esc(host)}</div>`);
+  add('awards', '#16130d', '#ffffff', `<div class="c-pill-row"><div class="c-pill gold">FINAL CEREMONY</div>${stk('trophy-cup', 34, 'c-stk-corner')}</div><div class="c-k" style="margin-top:10px">The awards</div><div class="c-aw">${aw.map(([k, p]) => `<div style="border-color:rgba(255,255,255,.22)"><span class="c-aw-l">${roleSticker(k, 22)}${ROLES[k].t}</span><b>${esc(nm(p))}</b></div>`).join('')}</div>~SP~<div class="c-mid" style="font-size:21px;margin-top:16px;color:#ffe14d">Make one for your group at ${esc(host)}</div>`);
   return C;
 }
 
@@ -185,7 +188,7 @@ export function buildReceipt(S, { group = 'Our group', blur = false, host = 'Bak
   const regNo = String((seed % 89) + 10);
   const html = `<div class="card receipt" style="background:#fbf8f0;color:#1b1a17">
     <div class="r-zig top" aria-hidden="true"></div>
-    <div class="r-head"><div class="r-store">BAKAITI SUPERMART</div><span>${S.people.length > 2 ? 'OFFICIAL GROUP TILL RECEIPT' : '2-PERSON CHAT RECEIPT'}</span><b>${esc(group)}</b></div>
+    <div class="r-head"><div class="r-store-row">${stk('till-receipt', 24)}<div class="r-store">BAKAITI SUPERMART</div></div><span>${S.people.length > 2 ? 'OFFICIAL GROUP TILL RECEIPT' : '2-PERSON CHAT RECEIPT'}</span><b>${esc(group)}</b></div>
     <div class="r-meta"><span>CHK #${esc(S.label.toUpperCase())}-${regNo}</span><span>TERM ${hourName(S.peak).replace(/\s+/g, '')}</span><span>${date}</span></div>
     <div class="r-cut"></div>
     <div class="r-cols"><span>QTY · ITEM</span><span>AMOUNT</span></div>
@@ -227,7 +230,7 @@ export function buildLabel(S, { group = 'Our group', blur = false, host = 'Bakai
   const people = S.people.slice(0, 4).map(p => line(`<i>${esc(nm(p))}</i>`, pct(p.c), 'sub')).join('');
   const banterPct = Math.min(100, Math.round(65 + Math.min(35, S.perDay / 3)));
   const html = `<div class="card label" style="background:#ffffff;color:#111111">
-    <div class="n-ribbon"><span>100% PURE BAKAITI</span><b>BATCH ${esc(S.label)}</b></div>
+    <div class="n-ribbon"><span class="n-rib-l">${stk('chai-biscuit', 18)}100% PURE BAKAITI</span><b>BATCH ${esc(S.label)}</b></div>
     <div class="n-box">
       <div class="n-title">${S.people.length > 2 ? 'Bakaiti Facts' : 'Chat Facts'}</div>
       <div class="n-group">${esc(group)}</div>
@@ -315,7 +318,7 @@ export function buildPlayers(S, { group = 'Our group', blur = false, host = 'Bak
         <div class="pc-head">
           <div class="pc-ovr" style="border-color:${rcol}"><b data-count="${p.ovr}">${p.ovr}</b><small>OVR</small></div>
           <div class="pc-meta-top">
-            <div class="pc-rar" style="background:${rcol}">★ ${rname}</div>
+            <div class="pc-rar" style="background:${rcol}">${stk('golden-star', 13)} ${rname}</div>
             <div class="pc-serial">CARD #${String(idx + 1).padStart(2, '0')} · RANK #${p.rank}</div>
           </div>
         </div>
@@ -372,7 +375,7 @@ export function buildReport(S, { group = 'Our group', blur = false, host = 'Baka
   const nextYear = S.yearMode ? S.year + 1 : null;
   const gpa = (8.4 + Math.min(1.5, S.perDay / 40)).toFixed(1);
   const html = `<div class="card report" style="background:#fdfbf3;color:#1f2a44">
-    <div class="rp-head"><div class="rp-crest"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4L58 14V32C58 46 46 56 32 60C18 56 6 46 6 32V14Z" fill="#1f2a44"/><path d="M22 30a10 10 0 1 0 20 0v-2H33" fill="none" stroke="#ffd23f" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <div class="rp-head"><div class="rp-crest">${stk('gold-medal', 38)}</div>
       <div class="rp-title-wrap"><b>BAKAITI ACADEMY</b><span>Official Annual Transcript · ${esc(S.label)}</span></div>
       <div class="rp-gpa"><small>GPA</small><b>${gpa}</b></div></div>
     <div class="rp-meta"><span>Class: <b>${esc(group)}</b></span><span>Days active: <b>${fmt(S.days)}</b></span><span>Status: <b>PASS</b></span></div>
@@ -380,7 +383,7 @@ export function buildReport(S, { group = 'Our group', blur = false, host = 'Baka
     ${S.people.length > kids.length ? `<div class="rp-more">+${S.people.length - kids.length} more students, quietly present</div>` : ''}
     <div class="rp-rem"><small>Class teacher's remarks</small>${rem.map(r => `<p>${esc(r)}</p>`).join('')}</div>
     <div class="c-sp"></div>
-    <div class="rp-bot"><div class="rp-stamp">${nextYear ? `PROMOTED<br>TO ${nextYear}` : 'ALL<br>PASSED'}</div><div class="rp-seal" aria-hidden="true"><span>★</span></div><div class="rp-sign"><i>B. Wrapped</i><small>Principal · CodeWithEvilXD</small></div></div>
+    <div class="rp-bot"><div class="rp-stamp">${nextYear ? `PROMOTED<br>TO ${nextYear}` : 'ALL<br>PASSED'}</div><div class="rp-seal" aria-hidden="true">${stk('check-badge', 38)}</div><div class="rp-sign"><i>B. Wrapped</i><small>Principal · CodeWithEvilXD</small></div></div>
     ${foot(host)}
   </div>`;
   return { key: 'report', bg: '#fdfbf3', fg: '#1f2a44', html };
@@ -401,7 +404,7 @@ export function buildPoster(S, { group = 'Our group', blur = false, host = 'Baka
   const billing = cast.map(p => `<b>${esc(nameOf(p, blur))}</b> as ${esc(ROLES[p.role].m)}`).join(' · ');
   const html = `<div class="card poster" style="background:${pbg};color:#fff3c4">
     <div class="pt-top">A BAKAITIWRAPPED PRODUCTION · ${fmt(S.people.length)} CAST · ${fmt(S.total)} LINES</div>
-    <div class="pt-laurel" style="border-color:${tcol};color:${tcol}">★★★★★ · OFFICIAL SELECTION ${esc(S.label)}</div>
+    <div class="pt-laurel" style="border-color:${tcol};color:${tcol}">${stk('clapper-reel', 16)} OFFICIAL SELECTION ${esc(S.label)}</div>
     <div class="pt-stage"><div class="pt-spot" style="background:${spot}"></div><div class="pt-ring" style="border-color:${tcol}"></div>
       ${b ? `<div class="pt-m l">${mascot(b.role, 88)}</div>` : ''}${c ? `<div class="pt-m r">${mascot(c.role, 88)}</div>` : ''}<div class="pt-m c">${mascot(a.role, 134)}</div></div>
     <div class="pt-tag">“${esc(S.persona.replace(/\.$/, ''))}.”</div>
@@ -438,7 +441,7 @@ export function buildNews(S, { group = 'Our group', blur = false, host = 'Bakait
   const html = `<div class="card news" style="background:#f3ede0;color:#17140f">
     <div class="nw-vol"><span>VOL. ${esc(S.label)} · EDITION #${S.people.length}</span><span>${dateStr}</span><span>PRICE: FREE</span></div>
     <div class="nw-mast">THE DAILY BAKAITI</div>
-    <div class="nw-break"><b>BREAKING</b><span>${esc(group.toUpperCase())} SPECIAL REPORT</span></div>
+    <div class="nw-break"><b>BREAKING</b><span>${esc(group.toUpperCase())}</span>${stk('camera-snap', 18, 'nw-stk')}</div>
     <div class="nw-hl" style="font-size:${[...hl].length > 42 ? 20 : 23}px">${esc(hl)}</div>
     <div class="nw-deck">${esc(deck)}</div>
     <div class="nw-cols">
@@ -517,7 +520,7 @@ export function buildBoarding(S, { group = 'Our group', blur = false, host = 'Ba
   const flightNo = `BW-${String(S.year || 26).slice(-2)}0${S.people.length}`;
   const html = `<div class="card boarding" style="background:#fdfbf4;color:#16130d">
     <div class="bp-hdr" style="background:${hdrBg};color:${hdrFg}">
-      <div><b>BAKAITI AIRWAYS</b><span>FIRST CLASS CREW PASS</span></div>
+      <div class="bp-hdr-l">${stk('paper-plane', 28)}<div><b>BAKAITI AIRWAYS</b><span>FIRST CLASS CREW PASS</span></div></div>
       <span class="bp-fno">${flightNo}</span>
     </div>
     <div class="bp-route">

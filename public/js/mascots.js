@@ -84,7 +84,30 @@ function parts(role, b) {
   }
 }
 
+// Each role maps to a custom Trazo-style crayon-gouache SVG sticker (public/img/stickers/*.svg).
+export const ROLE_STK = {
+  talker: 'heart-fire',
+  ghost: 'meme-crown',
+  owl: 'night-owl',
+  fast: 'rocket-send',
+  starter: 'lightning-bolt',
+  media: 'confetti-cone',
+  deleter: 'broom-sweep',
+  hype: 'megaphone-banter',
+  essay: 'mic-podcast',
+  planner: 'alarm-clock',
+  detective: 'brain-idea',
+  artist: 'rainbow-arc',
+  lurker: 'seen-ghost',
+  regular: 'chai-kulhad',
+};
+
+export const roleSticker = (role, size = 24, cls = '') => {
+  const slug = ROLE_STK[role] || 'golden-star';
+  return `<img class="c-stk ${cls}" src="img/stickers/${slug}.svg" width="${size}" height="${size}" alt="" decoding="sync">`;
+};
+
 export function mascot(role, size = 120) {
-  const r = ROLES[role] ? role : 'regular';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">${parts(r, ROLES[r].body).join('')}</svg>`;
+  const slug = ROLE_STK[role] || 'chai-kulhad';
+  return `<img class="c-stk-art" src="img/stickers/${slug}.svg" width="${size}" height="${size}" alt="" decoding="sync">`;
 }
